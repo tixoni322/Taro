@@ -166,8 +166,6 @@ SPREAD_CATALOG: tuple[SpreadDefinition, ...] = (
 SPREAD_BY_ID: dict[str, SpreadDefinition] = {spread.id: spread for spread in SPREAD_CATALOG}
 
 # Обратная совместимость с сервисом раскладов.
-SPREADS: dict[str, list[str]] = {
-    spread.id: list(spread.positions) for spread in SPREAD_CATALOG
-}
+SPREADS: dict[str, list[str]] = {spread.id: list(spread.positions) for spread in SPREAD_CATALOG}
 
 SPREAD_LABELS: dict[str, str] = {spread.id: spread.title for spread in SPREAD_CATALOG}
