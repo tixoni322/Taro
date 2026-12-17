@@ -213,6 +213,28 @@
     content: "☾"; position: absolute; inset: 0; display: grid; place-items: center;
     color: rgba(36, 22, 8, 0.68); font-size: 37px; transform: translate(1px, -1px);
   }
+  .hero-cards {
+    position: absolute; left: 50%; top: 50%; z-index: 2;
+    width: 330px; height: 300px; margin: -150px 0 0 -165px;
+  }
+  .hero-card {
+    position: absolute; left: 50%; top: 50%; width: 150px; height: 255px;
+    margin: -128px 0 0 -75px; object-fit: cover; border-radius: 12px;
+    border: 1px solid rgba(246, 229, 183, 0.65);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(13, 9, 29, 0.88),
+      0 0 0 5px rgba(232, 200, 124, 0.22), 0 0 36px rgba(232, 200, 124, 0.12);
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .hero-card.hc-1 { transform: translate(-76px, 10px) rotate(-14deg); }
+  .hero-card.hc-2 {
+    z-index: 2; width: 160px; height: 272px; margin: -136px 0 0 -80px;
+    transform: translateY(-6px) rotate(0deg);
+  }
+  .hero-card.hc-3 { transform: translate(76px, 10px) rotate(14deg); }
+  .hero-visual:hover .hc-1 { transform: translate(-88px, 6px) rotate(-18deg); }
+  .hero-visual:hover .hc-2 { transform: translateY(-12px) rotate(0deg); }
+  .hero-visual:hover .hc-3 { transform: translate(88px, 6px) rotate(18deg); }
   .constellation {
     position: absolute; width: 430px; height: 430px; opacity: .6;
     pointer-events: none; overflow: visible;
@@ -439,18 +461,24 @@
     content: "✦"; position: absolute; top: 8px; right: 11px;
     color: rgba(232,200,124,.25); font-size: 12px;
   }
-  .card .sym {
-    display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    color: var(--gold-light); font-size: 25px;
-    border: 1px solid rgba(232,200,124,.23);
-    background: radial-gradient(circle at 38% 30%, rgba(246,229,183,.18), rgba(232,200,124,.04) 65%);
-    box-shadow: 0 0 24px rgba(232,200,124,.1);
-    filter: drop-shadow(0 0 8px rgba(232,200,124,.3));
+  .card .art {
+    position: relative; width: 100%; max-width: 218px; margin: 2px auto 0;
+    aspect-ratio: 400 / 680; padding: 4px; border-radius: 12px; overflow: hidden;
+    background: linear-gradient(145deg, rgba(246,229,183,.85), rgba(232,200,124,.35) 38%, rgba(122,92,43,.55) 78%, rgba(246,229,183,.65));
+    box-shadow: 0 14px 32px rgba(0,0,0,.42), 0 0 26px rgba(232,200,124,.1);
   }
-  .card .nm { margin-top: 12px; font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--text); }
-  .card .pos { margin-top: 5px; color: var(--gold); font-size: 8.5px; line-height: 1.45; letter-spacing: .11em; text-transform: uppercase; }
+  .card .art img {
+    display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
+    background: linear-gradient(160deg, #241a47, #0e0920);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .card .art.is-rev img { transform: rotate(180deg); }
+  .card:hover .art:not(.is-rev) img { transform: scale(1.025); }
+  .card:hover .art.is-rev img { transform: rotate(180deg) scale(1.025); }
+  .card .nm { margin-top: 13px; text-align: center; font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--text); }
+  .card .pos { margin-top: 5px; text-align: center; color: var(--gold); font-size: 8.5px; line-height: 1.45; letter-spacing: .11em; text-transform: uppercase; }
   .card .rev {
-    display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 999px;
+    display: table; margin: 7px auto 0; padding: 3px 8px; border-radius: 999px;
     color: var(--danger); font-size: 9px; border: 1px solid rgba(240,160,168,.22);
     background: rgba(240,160,168,.06);
   }
@@ -460,7 +488,12 @@
   }
   .card .kw { margin-top: 8px; color: var(--muted-2); font-size: 9.5px; line-height: 1.5; letter-spacing: .02em; }
   .cards.c10 .card, .cards.c3 .card { min-height: 100%; }
-  .cards.c10 .card .nm { font-size: 14px; }
+  .cards.c10 .card { padding: 12px 11px; }
+  .cards.c10 .card .art { max-width: 100%; padding: 3px; border-radius: 10px; }
+  .cards.c10 .card .art img { border-radius: 7px; }
+  .cards.c3 .card .art { max-width: 204px; }
+  .cards.c10 .card .nm { margin-top: 9px; font-size: 13px; }
+  .cards.c10 .card .pos { font-size: 8px; }
   .cards.c10 .card .mean { font-size: 11px; }
 
   /* ── Анимация выдачи карт ───────────────────────────── */
@@ -1382,6 +1415,11 @@
         <div class="orbit orbit-b"></div>
         <div class="orbit orbit-c"></div>
         <div class="moon"></div>
+        <div class="hero-cards">
+          <img class="hero-card hc-1" src="cards/the-moon.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
+          <img class="hero-card hc-2" src="cards/the-star.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
+          <img class="hero-card hc-3" src="cards/the-sun.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
+        </div>
         <span class="hero-star star-1">✦</span>
         <span class="hero-star star-2">✧</span>
         <span class="hero-star star-3">✦</span>
@@ -1615,8 +1653,12 @@
     const c = rc.card;
     const mean = rc.reversed ? c.meaning_reversed : c.meaning_upright;
     const kw = (rc.reversed ? c.keywords_reversed : c.keywords_upright).join(", ");
+    const art = '<div class="art' + (rc.reversed ? " is-rev" : "") + '">' +
+      '<img src="cards/' + escapeHtml(c.slug) + '.webp" alt="' + escapeHtml(c.name_ru) + ' — карта Таро" ' +
+      'width="400" height="680" loading="lazy" decoding="async">' +
+      '</div>';
     return '<div class="card' + (animate ? " deal" : "") + '"' + (animate ? ' style="--i:' + index + '"' : "") + '>' +
-      '<div class="sym" aria-hidden="true">' + escapeHtml(c.symbol) + '</div>' +
+      art +
       '<div class="nm">' + escapeHtml(c.name_ru) + '</div>' +
       '<div class="pos">' + escapeHtml(rc.position_name) + '</div>' +
       (rc.reversed ? '<div class="rev">перевёрнута</div>' : "") +
@@ -3229,7 +3271,6 @@
   }
 
   /* ── Запуск ─────────────────────────────────────────── */
-  window.__mtDebug = { parseDate, calculate, readFormValues, state, fieldsFor };
   function init() {
     renderCatalog();
     const modal = $("practice-modal");

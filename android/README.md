@@ -1,6 +1,6 @@
 # Mystic Tarot — Android
 
-Автономный клиент для раскладов Таро: Kotlin, Jetpack Compose (Material 3), Navigation Compose, ViewModel + StateFlow, Gson, SharedPreferences. Один Activity, ручное внедрение зависимостей. Сервер и интернет не нужны. Помимо раскладов, доступны 17 символических практик с расчётами на устройстве.
+Автономный клиент для раскладов Таро: Kotlin, Jetpack Compose (Material 3), Navigation Compose, ViewModel + StateFlow, Gson, SharedPreferences. Один Activity, ручное внедрение зависимостей. Сервер и интернет не нужны. Помимо раскладов, доступны 17 символических практик с расчётами на устройстве и иллюстрации всех 78 карт (общественное достояние).
 
 ## Требования
 
@@ -79,7 +79,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ### Автономный режим
 
-Приложение не обращается к API: колода читается из `app/src/main/assets/cards.json`, история раскладов хранится в `SharedPreferences`. Вход и регистрация не используются; главный экран открывается сразу.
+Приложение не обращается к API: колода читается из `app/src/main/assets/cards.json`, иллюстрации карт — из `app/src/main/assets/cards/*.webp`, история раскладов хранится в `SharedPreferences`. Вход и регистрация не используются; главный экран открывается сразу.
+
+### Иллюстрации карт
+
+Все 78 иллюстраций — из колоды Rider–Waite–Smith 1910 года (Wikimedia Commons, категория `Rider-Waite tarot deck`, файлы `RWS Tarot 1910 - …`). Лицензия каждого файла проверена через API Commons: **Public domain**, атрибуция не требуется. Это WebP 400×680 px (около 5,3 МБ на все карты), они лежат в `assets/cards/` и упаковываются в APK, поэтому работают без интернета.
+
+- Компонент `CardArt` (`ui/components/CardArt.kt`) декодирует WebP из assets через `BitmapFactory` в фоне и кэширует в `LruCache`; `ReadingCardView` показывает иллюстрацию 92 dp и поворачивает её на 180° для перевёрнутых карт.
+- Обновить или проверить иллюстрации можно из корня репозитория: `python scripts/fetch_cards.py` (нужен Pillow; скрипт заново сверяет лицензию на Commons и пишет `CREDITS.md` и `manifest.json` в `web/cards/`).
 
 Проверить работу без сети можно в авиарежиме эмулятора:
 
@@ -96,7 +103,9 @@ adb shell am start -n com.example.tarot/.MainActivity
 
 ```text
 app/src/main/
-├── assets/cards.json           # локальная колода из 78 карт
+├── assets/
+│   ├── cards.json              # локальная колода из 78 карт
+│   └── cards/*.webp            # 78 иллюстраций карт (Public domain)
 └── java/com/example/tarot/
     ├── TarotApplication.kt     # создаёт AppContainer
     ├── MainActivity.kt         # setContent { AppRoot() }
@@ -118,7 +127,7 @@ app/src/main/
     │   ├── reading/            # экран гадания и анимация выдачи карт
     │   ├── practices/          # каталог и экраны 17 практик
     │   ├── history/            # история и детали
-    │   ├── components/         # общие composable
+    │   ├── components/         # общие composable (ReadingCardView, CardArt)
     │   └── theme/              # тёмная тема
     └── util/DateFormatter.kt
 ```

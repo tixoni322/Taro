@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -14,9 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "web" / "index.template.html"
 PRACTICES_CSS = ROOT / "web" / "practices.css"
 PRACTICES_JS = ROOT / "web" / "practices.js"
+CARDS_DIR = ROOT / "web" / "cards"
 TARGETS = (
     ROOT / "backend" / "static" / "index.html",
     ROOT / "docs" / "index.html",
+)
+CARD_TARGETS = (
+    ROOT / "backend" / "static" / "cards",
+    ROOT / "docs" / "cards",
 )
 API = "http://127.0.0.1:8000/api/v1"
 
@@ -60,6 +66,27 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
         print(f"wrote {target} ({target.stat().st_size} bytes)")
+
+    expected = {f"{card['slug']}.webp" for card in cards}
+    available = {path.name for path in CARDS_DIR.glob("*.webp")}
+    missing = sorted(expected - available)
+    if missing:
+        raise SystemExit(
+            f"Не хватает иллюстраций карт: {', '.join(missing)}. "
+            "Запустите python scripts/fetch_cards.py"
+        )
+    extra_files = [
+        CARDS_DIR / "CREDITS.md",
+        CARDS_DIR / "manifest.json",
+    ]
+    for directory in CARD_TARGETS:
+        directory.mkdir(parents=True, exist_ok=True)
+        for name in sorted(expected):
+            shutil.copy2(CARDS_DIR / name, directory / name)
+        for extra in extra_files:
+            if extra.is_file():
+                shutil.copy2(extra, directory / extra.name)
+        print(f"copied {len(expected)} card images -> {directory}")
 
     (ROOT / "docs" / ".nojekyll").write_text("", encoding="utf-8")
     print(f"spreads: {len(spreads)}, cards: {len(cards)}, practices: 17")

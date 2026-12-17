@@ -2,10 +2,10 @@
 
 Приложение для раскладов Таро: автономный Android-клиент на **Kotlin + Jetpack Compose**, статичная веб-версия на **GitHub Pages**, REST API на **FastAPI**, база **PostgreSQL**, упаковка в **Docker** и пайплайны **GitHub Actions (CI/CD)**.
 
-В колоде все 78 карт: 22 старших аркана и 56 младших (Жезлы, Кубки, Мечи, Пентакли) с прямыми и перевёрнутыми значениями на русском языке.
+В колоде все 78 карт: 22 старших аркана и 56 младших (Жезлы, Кубки, Мечи, Пентакли) с прямыми и перевёрнутыми значениями на русском языке. Каждая карта проиллюстрирована гравюрой из колоды Райдера–Уэйта–Смита 1910 года (общественное достояние).
 
-- **Android-приложение работает полностью офлайн**: колода лежит в `assets/cards.json`, история — в `SharedPreferences`. Сервер и интернет не нужны.
-- **Веб-версия**: https://user569name.github.io/my-project/ — данные встроены в страницу, история хранится в `localStorage`.
+- **Android-приложение работает полностью офлайн**: колода лежит в `assets/cards.json`, иллюстрации — в `assets/cards/*.webp`, история — в `SharedPreferences`. Сервер и интернет не нужны.
+- **Веб-версия**: https://user569name.github.io/my-project/ — данные и иллюстрации встроены в страницу, история хранится в `localStorage`.
 - **APK**: https://github.com/user569name/my-project/releases/latest
 
 ## Возможности
@@ -17,6 +17,7 @@
 - 17 офлайн-практик в трёх разделах: нумерология (5), символическая астрология (7), архетипы, сны и имена (5) — всего 30 режимов.
 - Главный экран-хаб с популярными схемами, практиками и последним раскладом.
 - Случайная ориентация карт (прямая/перевёрнутая) и сохранение истории раскладов.
+- Иллюстрации всех 78 карт (общественное достояние, Rider–Waite–Smith 1910): веер в hero-блоке веб-версии, карты расклада с поворотом перевёрнутых, офлайн-картинки в Android.
 - Автономный режим: главный экран открывается сразу, аккаунт и вход не нужны.
 - Просмотр и удаление сохранённых раскладов, детали с полными значениями карт.
 - Веб-версия без API-запросов: каталог, гадание и история работают в браузере.
@@ -94,7 +95,23 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
 python scripts/build_web.py
 ```
 
-Скрипт встраивает данные в `web/index.template.html` и записывает результат в `backend/static/index.html` и `docs/index.html`. Страница не делает API-запросов; история хранится в `localStorage`.
+Скрипт встраивает данные в `web/index.template.html`, записывает результат в `backend/static/index.html` и `docs/index.html`, а также копирует 78 иллюстраций из `web/cards/` в `docs/cards/` и `backend/static/cards/` (бэкенд раздаёт их по пути `/cards`). Страница не делает API-запросов; история хранится в `localStorage`.
+
+### Иллюстрации карт
+
+Все 78 иллюстраций взяты из категории [Rider-Waite tarot deck](https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck) на Wikimedia Commons (файлы `RWS Tarot 1910 - …`, колода Rider–Waite–Smith 1910 года, художник Pamela Colman Smith). У каждого файла проверена лицензия через API Commons: **Public domain**, атрибуция не требуется.
+
+- Формат: WebP 400×680 px, качество 78 (единый формат для веба и Android, около 5,3 МБ на 78 карт).
+- Где лежат: `web/cards/` — источник, `android/app/src/main/assets/cards/` — офлайн-копия для APK, `docs/cards/` и `backend/static/cards/` — копии для публикации и бэкенда.
+- Источники и лицензии: `web/cards/CREDITS.md` и `web/cards/manifest.json`.
+- Пересобрать/проверить лицензии:
+
+```bash
+python scripts/fetch_cards.py
+python scripts/build_web.py
+```
+
+Для `fetch_cards.py` нужен Pillow (`pip install pillow`). Скрипт заново сверяет лицензию каждого файла на Commons, скачивает и нормализует изображения; если хотя бы один файл не в общественном достоянии, загрузка прерывается.
 
 ## Локальная разработка бэкенда без Docker
 
@@ -181,14 +198,17 @@ curl -X POST http://localhost:8000/api/v1/tarot/draw \
 ├── android/
 │   └── app/src/main/
 │       ├── assets/cards.json  # локальная колода из 78 карт
+│       ├── assets/cards/      # 78 иллюстраций WebP (Public domain)
 │       └── java/com/example/tarot/
 │           ├── data/          # локальный repository и история
 │           ├── domain/        # модели предметной области
 │           ├── ui/            # Compose-экраны, ViewModel, тема
 │           └── util/
-├── web/                     # шаблон автономной веб-версии
-├── scripts/build_web.py     # генерация статичной страницы
-├── docs/                    # GitHub Pages (index.html)
+├── web/                     # шаблон автономной веб-версии и web/cards/ (иллюстрации, CREDITS.md)
+├── scripts/
+│   ├── fetch_cards.py       # загрузка и проверка лицензий иллюстраций
+│   └── build_web.py         # генерация статичной страницы и копирование картинок
+├── docs/                    # GitHub Pages (index.html и cards/)
 ├── dist/                    # собранные APK
 ├── docker-compose.yml
 ├── docker-compose.prod.yml

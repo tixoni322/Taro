@@ -7,6 +7,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,10 +45,15 @@ def create_app() -> FastAPI:
         tarot.router, prefix=f"{settings.API_V1_PREFIX}/tarot", tags=["tarot"]
     )
 
+    static_dir = Path(__file__).resolve().parent.parent / "static"
+    cards_dir = static_dir / "cards"
+    if cards_dir.is_dir():
+        application.mount("/cards", StaticFiles(directory=cards_dir), name="cards")
+
     @application.get("/", tags=["system"], include_in_schema=False)
     async def web_app() -> FileResponse:
         """Веб-версия приложения — открывается по ссылке в браузере."""
-        index = Path(__file__).resolve().parent.parent / "static" / "index.html"
+        index = static_dir / "index.html"
         if index.is_file():
             return FileResponse(index, media_type="text/html")
         return JSONResponse(status_code=404, content={"detail": "Web UI not found"})
