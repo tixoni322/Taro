@@ -5,8 +5,8 @@
 В колоде все 78 карт: 22 старших аркана и 56 младших (Жезлы, Кубки, Мечи, Пентакли) с прямыми и перевёрнутыми значениями на русском языке. Каждая карта проиллюстрирована гравюрой из колоды Райдера–Уэйта–Смита 1910 года (общественное достояние).
 
 - **Android-приложение работает полностью офлайн**: колода лежит в `assets/cards.json`, иллюстрации — в `assets/cards/*.webp`, история — в `SharedPreferences`. Сервер и интернет не нужны.
-- **Веб-версия**: https://user569name.github.io/my-project/ — данные и иллюстрации встроены в страницу, история хранится в `localStorage`.
-- **APK**: https://github.com/user569name/my-project/releases/latest
+- **Веб-версия**: https://tixoni322.github.io/Taro/ — данные и иллюстрации встроены в страницу, история хранится в `localStorage`.
+- **APK**: https://github.com/tixoni322/Taro/releases/latest
 
 ## Возможности
 
@@ -82,11 +82,11 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 Приложение автономно: при первом запуске главный экран открывается сразу, колода читается из `assets/cards.json`, расклады сохраняются в `SharedPreferences`. Адрес API, вход и интернет не требуются.
 
-Готовый debug APK также публикуется в [GitHub Releases](https://github.com/user569name/my-project/releases/latest).
+Готовый debug APK также публикуется в [GitHub Releases](https://github.com/tixoni322/Taro/releases/latest).
 
 ### 3. Веб-версия
 
-Публичная ссылка: **https://user569name.github.io/my-project/** (источник — каталог `docs/`).
+Публичная ссылка: **https://tixoni322.github.io/Taro/** (источник — каталог `docs/`; прежний адрес `user569name.github.io/my-project` после переезда репозитория не работает).
 
 Пересобрать страницу с актуальными раскладами и колодой:
 
