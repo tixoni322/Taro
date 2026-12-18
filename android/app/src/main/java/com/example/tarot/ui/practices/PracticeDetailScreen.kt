@@ -26,7 +26,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -59,6 +58,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tarot.R
 import com.example.tarot.domain.Practice
 import com.example.tarot.domain.PracticeBlock
 import com.example.tarot.domain.PracticeChart
@@ -77,6 +78,7 @@ import com.example.tarot.domain.PracticeMode
 import com.example.tarot.domain.PracticeResult
 import com.example.tarot.ui.components.EmptyState
 import com.example.tarot.ui.components.ErrorBanner
+import com.example.tarot.ui.components.practiceIconRes
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -252,10 +254,11 @@ private fun PracticeHero(practice: Practice, accent: Color) {
                             .border(1.dp, accent.copy(alpha = 0.28f), CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = practice.symbol,
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = accent,
+                        Icon(
+                            painter = painterResource(practiceIconRes(practice.id)),
+                            contentDescription = null,
+                            tint = accent,
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                     Spacer(modifier = Modifier.width(13.dp))
@@ -424,7 +427,7 @@ private fun PracticeForm(
                     .height(52.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Star,
+                    painter = painterResource(practiceIconRes(practice.id)),
                     contentDescription = null,
                     modifier = Modifier.size(19.dp),
                 )
@@ -652,10 +655,11 @@ private fun PracticeResultCard(result: PracticeResult, accent: Color) {
                         color = accent,
                     )
                 }
-                Text(
-                    text = "✦",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = accent,
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(18.dp),
                 )
             }
 

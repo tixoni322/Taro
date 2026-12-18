@@ -371,6 +371,7 @@
   const state = { practice: null, mode: null, values: {} };
   const $ = (id) => document.getElementById(id);
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const practiceIcon = (id) => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' + esc(id) + '"></use></svg>';
 
   /* ── Вспомогательные функции ────────────────────────── */
   function digitsOf(n) { return String(Math.abs(Math.trunc(n))).split("").map(Number); }
@@ -1060,7 +1061,7 @@
     return '<button class="practice-card" type="button" data-practice="' + esc(practice.id) + '" style="--accent:' + practice.accent + '" aria-label="Открыть практику ' + esc(practice.title) + '">' +
       '<span class="practice-sigil" aria-hidden="true">' +
         '<span class="practice-star s1">✦</span><span class="practice-star s2">✧</span><span class="practice-star s3">·</span>' +
-        '<span class="practice-symbol">' + esc(practice.symbol) + '</span>' +
+        '<span class="practice-symbol">' + practiceIcon(practice.id) + '</span>' +
       '</span>' +
       '<span class="practice-body">' +
         '<span class="practice-title">' + esc(practice.title) + '</span>' +
@@ -1083,7 +1084,7 @@
     modal.innerHTML = '<div class="practice-dialog" role="dialog" aria-modal="true" aria-labelledby="practice-title" style="--accent:' + practice.accent + '">' +
       '<button class="practice-close" type="button" aria-label="Закрыть">✕</button>' +
       '<div class="practice-dialog-head">' +
-        '<span class="practice-dialog-symbol" aria-hidden="true">' + esc(practice.symbol) + '</span>' +
+        '<span class="practice-dialog-symbol" aria-hidden="true">' + practiceIcon(practice.id) + '</span>' +
         '<div><span class="practice-kicker">' + esc(CATEGORY_META[practice.category].label) + '</span>' +
         '<h2 id="practice-title">' + esc(practice.title) + '</h2><p>' + esc(practice.subtitle) + '</p></div>' +
       '</div>' +
@@ -1149,7 +1150,7 @@
     root.innerHTML = modes +
       '<form class="practice-form" id="practice-form">' + fields +
         '<div class="practice-actions">' +
-          '<button class="practice-submit" type="submit">✦ ' + esc(practice.action) + '</button>' +
+          '<button class="practice-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-logo"></use></svg>' + esc(practice.action) + '</button>' +
           '<button class="practice-reset" type="button">Сбросить</button>' +
         '</div>' +
         '<div class="practice-error" id="practice-error" role="alert"></div>' +

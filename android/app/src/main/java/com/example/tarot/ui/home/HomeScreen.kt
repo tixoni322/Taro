@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -42,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -51,6 +50,7 @@ import com.example.tarot.ui.theme.Lavender
 import com.example.tarot.ui.theme.NebulaViolet
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tarot.R
 import com.example.tarot.data.TarotRepository
 import com.example.tarot.data.remote.ReadingDto
 import com.example.tarot.domain.SpreadOption
@@ -76,10 +76,11 @@ fun HomeScreen(
             TopAppBar(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "✦",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                        Icon(
+                            painter = painterResource(R.drawable.ic_logo),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(22.dp),
                         )
                         Spacer(modifier = Modifier.width(9.dp))
                         Text(
@@ -306,10 +307,11 @@ private fun CosmicHero(onOpenSpreads: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "✦",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp),
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
@@ -337,7 +339,7 @@ private fun CosmicHero(onOpenSpreads: () -> Unit) {
                     .height(50.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Star,
+                    painter = painterResource(R.drawable.ic_three),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
@@ -367,10 +369,11 @@ private fun PracticesPromoCard(onClick: () -> Unit) {
                     .background(Lavender.copy(alpha = 0.14f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "✧",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Lavender,
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = Lavender,
+                    modifier = Modifier.size(22.dp),
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))

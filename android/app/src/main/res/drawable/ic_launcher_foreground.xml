@@ -3,10 +3,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#D9B56C"
-        android:pathData="M54,20 L62.8,42.3 L86.6,43.6 L68.1,58.2 L74.2,81.2 L54,68.8 L33.8,81.2 L39.9,58.2 L21.4,43.6 L45.2,42.3 Z" />
-    <path
-        android:fillColor="#F2EDFF"
-        android:pathData="M54,46 A8,8 0 1,0 54,62 A6.4,6.4 0 1,1 54,46 Z" />
+    <group
+        android:scaleX="2.4"
+        android:scaleY="2.4"
+        android:translateX="25.2"
+        android:translateY="25.2">
+        <path
+            android:pathData="M1.8000000000000007 12a10.2 10.2 0 1 0 20.4 0a10.2 10.2 0 1 0 -20.4 0Z"
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="#55D9B56C"
+            android:strokeWidth="0.7" />
+        <path android:pathData="M15.4 3.2A9.2 9.2 0 1 0 20.8 19.4A7.5 7.5 0 1 1 15.4 3.2Z" android:fillColor="#D9B56C" />
+        <path android:pathData="M19 2.8L19.616 4.384L21.2 5L19.616 5.616L19 7.2L18.384 5.616L16.8 5L18.384 4.384Z" android:fillColor="#F2EDFF" />
+    </group>
 </vector>

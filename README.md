@@ -18,6 +18,7 @@
 - Главный экран-хаб с популярными схемами, практиками и последним раскладом.
 - Случайная ориентация карт (прямая/перевёрнутая) и сохранение истории раскладов.
 - Иллюстрации всех 78 карт (общественное достояние, Rider–Waite–Smith 1910): веер в hero-блоке веб-версии, карты расклада с поворотом перевёрнутых, офлайн-картинки в Android.
+- Авторский логотип Mystic Tarot (золотой месяц со звездой) и собственный набор из 30 SVG-иконок: 12 раскладов, 17 практик и логотип; в вебе используются inline-спрайт и favicon, в Android — vector drawables и adaptive launcher icon.
 - Автономный режим: главный экран открывается сразу, аккаунт и вход не нужны.
 - Просмотр и удаление сохранённых раскладов, детали с полными значениями карт.
 - Веб-версия без API-запросов: каталог, гадание и история работают в браузере.
@@ -95,7 +96,7 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
 python scripts/build_web.py
 ```
 
-Скрипт встраивает данные в `web/index.template.html`, записывает результат в `backend/static/index.html` и `docs/index.html`, а также копирует 78 иллюстраций из `web/cards/` в `docs/cards/` и `backend/static/cards/` (бэкенд раздаёт их по пути `/cards`). Страница не делает API-запросов; история хранится в `localStorage`.
+Скрипт встраивает данные в `web/index.template.html`, подставляет SVG-спрайт иконок `web/icons.svg`, записывает результат в `backend/static/index.html` и `docs/index.html`, копирует `web/favicon.svg`, а также 78 иллюстраций из `web/cards/` в `docs/cards/` и `backend/static/cards/` (бэкенд раздаёт их по пути `/cards`). Страница не делает API-запросов; история хранится в `localStorage`.
 
 ### Иллюстрации карт
 
@@ -112,6 +113,19 @@ python scripts/build_web.py
 ```
 
 Для `fetch_cards.py` нужен Pillow (`pip install pillow`). Скрипт заново сверяет лицензию каждого файла на Commons, скачивает и нормализует изображения; если хотя бы один файл не в общественном достоянии, загрузка прерывается.
+
+### Логотип и иконки
+
+Вся графика интерфейса, кроме иллюстраций 78 карт, авторская: золотой месяц с четырёхлучевой звездой и 30 линейных SVG-иконок в едином стиле (толщина штриха 1,6 px, `currentColor`, сетка 24×24).
+
+- **Веб**: `web/icons.svg` — inline-спрайт из 30 `<symbol>` (`icon-logo`, 12 иконок раскладов `icon-single`…`icon-open`, 17 иконок практик `icon-matrix`…`icon-names`). Спрайт встраивается в начало `<body>` при сборке, элементы используют `<svg viewBox="0 0 24 24"><use href="#icon-…"></use></svg>`. `web/favicon.svg` подключён в `<head>` и копируется в `docs/` и `backend/static/`.
+- **Android**: те же пути сгенерированы как vector drawables в `android/app/src/main/res/drawable/` (`ic_logo`, `ic_<id>`) и foreground адаптивной иконки запуска `ic_launcher_foreground` (фон `#0B0A14`); маппинг — `ui/components/AppIcons.kt`. Работает офлайн, без растровых PNG.
+- **Пересобрать всё из одного источника** (после правки путей в генераторе):
+
+```bash
+python scripts/build_icons.py   # web/icons.svg, web/favicon.svg, res/drawable/ic_*.xml
+python scripts/build_web.py     # пересборка страницы с новым спрайтом и favicon
+```
 
 ## Локальная разработка бэкенда без Docker
 
@@ -199,16 +213,18 @@ curl -X POST http://localhost:8000/api/v1/tarot/draw \
 │   └── app/src/main/
 │       ├── assets/cards.json  # локальная колода из 78 карт
 │       ├── assets/cards/      # 78 иллюстраций WebP (Public domain)
+│       ├── res/drawable/      # ic_logo, 29 ic_<id> и ic_launcher_foreground
 │       └── java/com/example/tarot/
 │           ├── data/          # локальный repository и история
 │           ├── domain/        # модели предметной области
-│           ├── ui/            # Compose-экраны, ViewModel, тема
+│           ├── ui/            # Compose-экраны, ViewModel, тема, AppIcons.kt
 │           └── util/
-├── web/                     # шаблон автономной веб-версии и web/cards/ (иллюстрации, CREDITS.md)
+├── web/                     # шаблон автономной веб-версии, icons.svg, favicon.svg и web/cards/
 ├── scripts/
 │   ├── fetch_cards.py       # загрузка и проверка лицензий иллюстраций
-│   └── build_web.py         # генерация статичной страницы и копирование картинок
-├── docs/                    # GitHub Pages (index.html и cards/)
+│   ├── build_web.py         # генерация статичной страницы, встраивание спрайта и копирование картинок
+│   └── build_icons.py       # генератор логотипа, спрайта, favicon и Android-иконок
+├── docs/                    # GitHub Pages (index.html, favicon.svg и cards/)
 ├── dist/                    # собранные APK
 ├── docker-compose.yml
 ├── docker-compose.prod.yml

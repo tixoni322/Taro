@@ -139,6 +139,11 @@
   box-shadow: 0 0 32px color-mix(in srgb, var(--accent) 22%, transparent), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
   text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent);
 }
+.practice-symbol svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
 .practice-body {
   display: flex;
   flex-direction: column;
@@ -279,6 +284,11 @@
   background: color-mix(in srgb, var(--accent, var(--gold)) 9%, transparent);
   text-shadow: 0 0 16px color-mix(in srgb, var(--accent, var(--gold)) 45%, transparent);
 }
+.practice-dialog-symbol svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
 .practice-dialog-head h2 {
   margin: 2px 0 3px;
   font-family: var(--serif);
@@ -382,6 +392,11 @@
   background: linear-gradient(135deg, #fbebc0 0%, #e8c87c 42%, #c29240 100%);
   box-shadow: 0 14px 38px rgba(194, 146, 64, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   transition: transform 0.18s, filter 0.18s;
+}
+.practice-submit svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 .practice-submit:hover { transform: translateY(-2px); filter: brightness(1.04); }
 .practice-reset {
@@ -669,6 +684,7 @@
   .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .practice-sigil { min-height: 92px; }
   .practice-symbol { width: 50px; height: 50px; font-size: 23px; }
+  .practice-symbol svg { width: 26px; height: 26px; }
   .practice-dialog { padding: 19px; border-radius: 22px; max-height: 94vh; }
   .practice-form { grid-template-columns: 1fr; }
   .practice-field.full { grid-column: auto; }
@@ -681,6 +697,7 @@
   .practice-grid { grid-template-columns: 1fr; }
   .practice-dialog-head { padding-right: 30px; }
   .practice-dialog-symbol { width: 46px; height: 46px; font-size: 20px; }
+  .practice-dialog-symbol svg { width: 23px; height: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .practice-modal, .practice-dialog, .practice-result { animation: none; }

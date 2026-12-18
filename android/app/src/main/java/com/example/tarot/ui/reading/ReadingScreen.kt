@@ -32,7 +32,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,17 +60,20 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tarot.R
 import com.example.tarot.data.TarotRepository
 import com.example.tarot.domain.SpreadOption
 import com.example.tarot.ui.components.ErrorBanner
 import com.example.tarot.ui.components.ReadingCardView
 import com.example.tarot.ui.components.cardCountLabel
 import com.example.tarot.ui.components.spreadAccent
+import com.example.tarot.ui.components.spreadIconRes
 import com.example.tarot.ui.theme.Gold
 import com.example.tarot.ui.theme.GoldLight
 import com.example.tarot.util.formatReadingDate
@@ -192,7 +194,7 @@ fun ReadingScreen(
                         Text("Карты перемешиваются...")
                     } else {
                         Icon(
-                            imageVector = Icons.Default.Star,
+                            painter = painterResource(spreadIconRes(spread.apiValue)),
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )
@@ -286,10 +288,11 @@ private fun SpreadOverview(spread: SpreadOption) {
                         .background(accent.copy(alpha = 0.14f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = spread.symbol,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = accent,
+                    Icon(
+                        painter = painterResource(spreadIconRes(spread.apiValue)),
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Spacer(modifier = Modifier.width(12.dp))
@@ -363,12 +366,23 @@ private fun ThemeChip(theme: String) {
             MaterialTheme.colorScheme.secondary.copy(alpha = 0.24f),
         ),
     ) {
-        Text(
-            text = "✦ $theme",
+        Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.secondary,
-        )
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_logo),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.size(12.dp),
+            )
+            Spacer(modifier = Modifier.width(5.dp))
+            Text(
+                text = theme,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+        }
     }
 }
 
@@ -474,10 +488,11 @@ private fun ShufflePanel() {
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = "☾",
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = Gold.copy(alpha = 0.75f),
+                        Icon(
+                            painter = painterResource(R.drawable.ic_logo),
+                            contentDescription = null,
+                            tint = Gold.copy(alpha = 0.75f),
+                            modifier = Modifier.size(24.dp),
                         )
                     }
                 }

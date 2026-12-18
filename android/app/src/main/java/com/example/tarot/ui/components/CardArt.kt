@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -26,7 +27,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.tarot.R
 import com.example.tarot.ui.theme.Gold
 import com.example.tarot.ui.theme.GoldDark
 import com.example.tarot.ui.theme.GoldLight
@@ -113,10 +116,11 @@ fun CardArt(
                     .graphicsLayer { rotationZ = if (reversed) 180f else 0f },
             )
         } else {
-            Text(
-                text = "✦",
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+            Icon(
+                painter = painterResource(R.drawable.ic_logo),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                modifier = Modifier.size(28.dp),
             )
         }
     }

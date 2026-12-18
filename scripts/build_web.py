@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "web" / "index.template.html"
 PRACTICES_CSS = ROOT / "web" / "practices.css"
 PRACTICES_JS = ROOT / "web" / "practices.js"
+ICONS = ROOT / "web" / "icons.svg"
+FAVICON = ROOT / "web" / "favicon.svg"
 CARDS_DIR = ROOT / "web" / "cards"
 TARGETS = (
     ROOT / "backend" / "static" / "index.html",
@@ -45,6 +47,7 @@ def main() -> None:
             "description": item["description"],
             "category": item["category"],
             "symbol": item["symbol"],
+            "icon": item["id"],
             "positions": item["positions"],
         }
         for item in fetch("/tarot/spreads")
@@ -54,17 +57,20 @@ def main() -> None:
     template = TEMPLATE.read_text(encoding="utf-8")
     practices_css = PRACTICES_CSS.read_text(encoding="utf-8")
     practices_js = PRACTICES_JS.read_text(encoding="utf-8")
+    icons_svg = ICONS.read_text(encoding="utf-8")
     html = (
         template
         .replace("__SPREADS__", to_js(spreads))
         .replace("__CARDS__", to_js(cards))
         .replace("__PRACTICES_CSS__", practices_css)
         .replace("__PRACTICES_JS__", practices_js)
+        .replace("__ICONS__", icons_svg)
     )
 
     for target in TARGETS:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
+        shutil.copy2(FAVICON, target.parent / FAVICON.name)
         print(f"wrote {target} ({target.stat().st_size} bytes)")
 
     expected = {f"{card['slug']}.webp" for card in cards}

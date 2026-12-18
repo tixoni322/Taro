@@ -6,9 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -26,10 +24,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.tarot.R
 import com.example.tarot.TarotApplication
 import com.example.tarot.ui.components.MysticBackground
 import com.example.tarot.ui.navigation.AppNavHost
@@ -91,7 +91,7 @@ fun AppRoot() {
                                 label = "Расклады",
                                 icon = {
                                     Icon(
-                                        imageVector = Icons.Default.Star,
+                                        painter = painterResource(R.drawable.ic_three),
                                         contentDescription = null,
                                     )
                                 },
@@ -102,7 +102,7 @@ fun AppRoot() {
                                 label = "Практики",
                                 icon = {
                                     Icon(
-                                        imageVector = Icons.Default.DateRange,
+                                        painter = painterResource(R.drawable.ic_matrix),
                                         contentDescription = null,
                                     )
                                 },

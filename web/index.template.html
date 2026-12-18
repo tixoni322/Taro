@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05030d">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Mystic Tarot — карты знают больше</title>
 <style>
   :root {
@@ -90,11 +91,12 @@
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand-mark {
     width: 40px; height: 40px; flex: none; display: grid; place-items: center;
-    border-radius: 50%; color: var(--gold-light); font-size: 21px;
+    border-radius: 50%; color: var(--gold-light);
     border: 1px solid rgba(232, 200, 124, 0.5);
     background: radial-gradient(circle at 35% 30%, rgba(246, 229, 183, 0.22), rgba(20, 12, 42, 0.8) 65%);
     box-shadow: 0 0 26px rgba(232, 200, 124, 0.18), inset 0 0 14px rgba(232, 200, 124, 0.08);
   }
+  .brand-mark svg { width: 23px; height: 23px; display: block; }
   .brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
   .brand-name {
     font-family: var(--serif); font-size: 16px; letter-spacing: 0.18em;
@@ -157,6 +159,7 @@
     box-shadow: 0 14px 42px rgba(201, 154, 75, 0.22), inset 0 1px 0 rgba(255,255,255,.65);
   }
   .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .btn-primary svg, .btn-draw svg { width: 17px; height: 17px; flex: none; }
   .btn-ghost {
     color: var(--text); border: 1px solid rgba(255,255,255,.13);
     background: rgba(255,255,255,.035);
@@ -209,9 +212,10 @@
     content: ""; position: absolute; inset: -16px; border-radius: 50%;
     border: 1px solid rgba(246, 229, 183, 0.16);
   }
-  .moon::after {
-    content: "☾"; position: absolute; inset: 0; display: grid; place-items: center;
-    color: rgba(36, 22, 8, 0.68); font-size: 37px; transform: translate(1px, -1px);
+  .moon svg {
+    position: absolute; left: 50%; top: 50%; width: 48px; height: 48px;
+    color: rgba(36, 22, 8, 0.68);
+    transform: translate(calc(-50% + 1px), calc(-50% - 1px));
   }
   .hero-cards {
     position: absolute; left: 50%; top: 50%; z-index: 2;
@@ -353,11 +357,11 @@
   .radio-top { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 16px; }
   .spread-symbol {
     width: 32px; height: 32px; flex: none; display: grid; place-items: center;
-    border-radius: 10px; color: var(--accent); font-size: 16px;
+    border-radius: 10px; color: var(--accent);
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-    text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
   }
+  .spread-symbol svg { width: 19px; height: 19px; display: block; }
   .spread-meta { display: flex; flex-wrap: wrap; gap: 3px 7px; min-width: 0; color: var(--muted-2); font-size: 8.5px; letter-spacing: .09em; text-transform: uppercase; }
   .spread-meta .cat { color: var(--accent); }
   .spread-meta .count::before { content: "·"; margin-right: 6px; opacity: .55; }
@@ -515,6 +519,7 @@
     background: rgba(167, 139, 250, 0.07); font-size: 9px;
     letter-spacing: .06em; text-transform: none;
   }
+  .theme-chip svg { width: 10px; height: 10px; flex: none; }
   .shuffle-panel {
     margin-top: 28px; min-height: 310px; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
@@ -523,6 +528,7 @@
   .shuffle-deck { position: relative; width: 130px; height: 184px; margin-bottom: 24px; }
   .shuffle-deck i {
     position: absolute; left: 50%; top: 0; width: 108px; height: 164px; margin-left: -54px;
+    display: grid; place-items: center;
     border-radius: 13px; border: 1px solid rgba(232, 200, 124, 0.34);
     background:
       radial-gradient(circle at 50% 44%, rgba(167, 139, 250, 0.24), transparent 48%),
@@ -532,10 +538,9 @@
     transform-origin: 50% 92%;
     animation: shuffleCard .9s ease-in-out infinite;
   }
-  .shuffle-deck i::after {
-    content: "☾"; position: absolute; inset: 0; display: grid; place-items: center;
-    color: rgba(246, 229, 183, 0.72); font-size: 30px;
-    text-shadow: 0 0 18px rgba(232, 200, 124, 0.55);
+  .shuffle-deck i svg {
+    width: 30px; height: 30px; color: rgba(246, 229, 183, 0.72);
+    filter: drop-shadow(0 0 9px rgba(232, 200, 124, 0.55));
   }
   .shuffle-deck i:nth-child(1) { transform: rotate(-13deg) translateX(-19px); animation-delay: -.2s; }
   .shuffle-deck i:nth-child(2) { transform: rotate(-2deg); animation-delay: -.1s; }
@@ -631,6 +636,7 @@
     .orbit-b { width: 232px; height: 232px; }
     .orbit-c { width: 174px; height: 174px; }
     .moon { width: 118px; height: 118px; }
+    .moon svg { width: 40px; height: 40px; }
     .constellation { width: 340px; height: 340px; }
     .floating-tag { font-size: 15px; padding: 8px 11px; }
     .hero-title { font-size: clamp(45px, 14vw, 62px); }
@@ -663,13 +669,14 @@
 <style id="practices-styles">__PRACTICES_CSS__</style>
 </head>
 <body>
+__ICONS__
 <div class="sky" aria-hidden="true"></div>
 <canvas id="cosmos" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">☾</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-logo"></use></svg></span>
       <span class="brand-copy">
         <span class="brand-name">Mystic Tarot</span>
         <span class="brand-sub">карты и вселенная</span>
@@ -692,7 +699,7 @@
         <h1 class="hero-title">Спросите<br><span class="gold"><em>Вселенную</em></span></h1>
         <p class="hero-lead">Карты не предсказывают будущее — они помогают услышать себя. Задайте вопрос, выберите расклад и позвольте звёздам подсветить то, что важно.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#reading">✦ Начать расклад</a>
+          <a class="btn-primary" href="#reading"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-logo"></use></svg>Начать расклад</a>
           <a class="btn-ghost" href="#practices">Практики</a>
           <a class="btn-ghost" href="#history-section">Моя история</a>
         </div>
@@ -726,7 +733,7 @@
         <div class="orbit orbit-a"></div>
         <div class="orbit orbit-b"></div>
         <div class="orbit orbit-c"></div>
-        <div class="moon"></div>
+        <div class="moon"><svg viewBox="0 0 24 24"><use href="#icon-logo"></use></svg></div>
         <div class="hero-cards">
           <img class="hero-card hc-1" src="cards/the-moon.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
           <img class="hero-card hc-2" src="cards/the-star.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
@@ -772,7 +779,7 @@
             <span id="spread-count">12 схем</span>
           </div>
           <div class="spread" id="spreads"></div>
-          <button id="btn-draw" class="btn-draw" type="button"><span aria-hidden="true">✦</span> Открыть карты</button>
+          <button id="btn-draw" class="btn-draw" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-logo"></use></svg> Открыть карты</button>
           <div class="error" id="draw-error" role="alert"></div>
         </div>
 
@@ -944,7 +951,7 @@
       const label = CATEGORY_LABELS[category] || "Общие";
       return '<label class="radio" data-v="' + escapeHtml(s.id) + '" data-cat="' + escapeHtml(category) + '">' +
         '<span class="radio-top">' +
-          '<span class="spread-symbol" aria-hidden="true">' + escapeHtml(s.symbol || "✦") + '</span>' +
+          '<span class="spread-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-' + escapeHtml(s.icon || s.id || "single") + '"></use></svg></span>' +
           '<span class="spread-meta"><span class="cat">' + escapeHtml(label) + '</span>' +
             '<span class="count">' + cardsLabel(s.positions.length) + '</span></span>' +
         '</span>' +
@@ -990,7 +997,7 @@
       '<div class="panel result-panel">' +
         '<h2>Ваш расклад<span class="badge">' + escapeHtml(title) + '</span></h2>' +
         '<div class="reading-meta">' + new Date(r.created_at).toLocaleString("ru-RU", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) +
-          (theme ? '<span class="theme-chip">✦ ' + escapeHtml(theme) + '</span>' : "") + '</div>' +
+          (theme ? '<span class="theme-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-logo"></use></svg>' + escapeHtml(theme) + '</span>' : "") + '</div>' +
         (r.question ? '<div class="q">«' + escapeHtml(r.question) + '»</div>' : "") +
         '<div class="cards ' + cols + '">' + r.cards.map((rc, index) => cardHtml(rc, compact, index, animate)).join("") + '</div>' +
       '</div>';
@@ -1119,7 +1126,7 @@
     const box = $("result-box");
     box.innerHTML =
       '<div class="panel shuffle-panel" role="status" aria-live="polite">' +
-        '<div class="shuffle-deck" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<div class="shuffle-deck" aria-hidden="true"><i><svg viewBox="0 0 24 24"><use href="#icon-logo"></use></svg></i><i><svg viewBox="0 0 24 24"><use href="#icon-logo"></use></svg></i><i><svg viewBox="0 0 24 24"><use href="#icon-logo"></use></svg></i></div>' +
         '<p class="shuffle-title">Вселенная перемешивает колоду</p>' +
         '<p class="shuffle-sub">Прислушайтесь к вопросу — карты уже выбирают ответ</p>' +
       '</div>';
@@ -1168,7 +1175,7 @@
     playShuffle(() => {
       showReading(reading, true, true);
       btn.disabled = false;
-      btn.innerHTML = '<span aria-hidden="true">✦</span> Открыть карты';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-logo"></use></svg> Открыть карты';
     });
   }
 

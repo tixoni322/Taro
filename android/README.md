@@ -88,6 +88,21 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Компонент `CardArt` (`ui/components/CardArt.kt`) декодирует WebP из assets через `BitmapFactory` в фоне и кэширует в `LruCache`; `ReadingCardView` показывает иллюстрацию 92 dp и поворачивает её на 180° для перевёрнутых карт.
 - Обновить или проверить иллюстрации можно из корня репозитория: `python scripts/fetch_cards.py` (нужен Pillow; скрипт заново сверяет лицензию на Commons и пишет `CREDITS.md` и `manifest.json` в `web/cards/`).
 
+### Логотип и иконки
+
+Вся остальная графика интерфейса авторская — золотой месяц с четырёхлучевой звездой и 30 линейных SVG-иконок в едином стиле. В Android те же пути, что и в веб-спрайте, сгенерированы как vector drawables:
+
+- `res/drawable/ic_logo.xml` — логотип (шапка главного экрана, hero-луна, кнопки, чипы, пустые состояния, экран входа).
+- `res/drawable/ic_<id>.xml` — 12 иконок раскладов (`ic_single`, `ic_three`, `ic_celtic`, `ic_horseshoe`, `ic_choice`, `ic_yesno`, `ic_bridge`, `ic_spark`, `ic_career`, `ic_money`, `ic_month`, `ic_open`) и 17 иконок практик (`ic_matrix`, `ic_pythagoras`, `ic_fate_graph`, `ic_energy`, `ic_destiny_number`, `ic_natal`, `ic_transits`, `ic_bazi`, `ic_iching`, `ic_human_design`, `ic_hologenetics`, `ic_astrocart`, `ic_three_archetypes`, `ic_dreams`, `ic_book_of_fate`, `ic_past_life`, `ic_names`).
+- `res/drawable/ic_launcher_foreground.xml` + `res/mipmap-anydpi-v26/ic_launcher.xml` и `ic_launcher_round.xml` (фон `#0B0A14`) — адаптивная иконка запуска и splash-экран Android 12+.
+- `ui/components/AppIcons.kt` — маппинг `spreadIconRes(apiValue)` и `practiceIconRes(id)`; все иконки — `Icon(painterResource(...), tint = ...)`, растровые PNG не нужны.
+
+Пересобрать набор из корня репозитория (пути для веба и Android создаются одним скриптом):
+
+```bash
+python scripts/build_icons.py
+```
+
 Проверить работу без сети можно в авиарежиме эмулятора:
 
 ```bash
@@ -127,9 +142,13 @@ app/src/main/
     │   ├── reading/            # экран гадания и анимация выдачи карт
     │   ├── practices/          # каталог и экраны 17 практик
     │   ├── history/            # история и детали
-    │   ├── components/         # общие composable (ReadingCardView, CardArt)
+    │   ├── components/         # общие composable (ReadingCardView, CardArt, AppIcons)
     │   └── theme/              # тёмная тема
     └── util/DateFormatter.kt
+res/
+├── drawable/                 # ic_logo, ic_<id> и ic_launcher_foreground (генерируются build_icons.py)
+├── mipmap-anydpi-v26/        # адаптивные ic_launcher и ic_launcher_round
+└── values/                   # строки, цвета, тема
 ```
 
 ### Как устроен поток данных
