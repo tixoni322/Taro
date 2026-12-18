@@ -44,7 +44,6 @@ data class Practice(
     val category: PracticeCategory,
     val title: String,
     val subtitle: String,
-    val symbol: String,
     val accent: Long,
     val description: String,
     val chips: List<String>,

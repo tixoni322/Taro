@@ -46,7 +46,6 @@ def main() -> None:
             "title": item["title"],
             "description": item["description"],
             "category": item["category"],
-            "symbol": item["symbol"],
             "icon": item["id"],
             "positions": item["positions"],
         }

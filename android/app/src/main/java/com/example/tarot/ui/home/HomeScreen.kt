@@ -434,7 +434,7 @@ private fun LatestReadingCard(
                         append(" · ")
                         append(formatReadingDate(reading.createdAt))
                         reading.theme?.takeIf { it.isNotBlank() }?.let {
-                            append(" · ✦ ")
+                            append(" · ")
                             append(it)
                         }
                     },

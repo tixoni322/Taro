@@ -186,8 +186,10 @@
     transform: rotate(-24deg);
   }
   .orbit::after {
-    content: "✦"; position: absolute; color: var(--gold);
-    font-size: 10px; text-shadow: 0 0 10px rgba(232, 200, 124, 0.8);
+    content: ""; position: absolute; width: 9px; height: 9px;
+    color: var(--gold); background: currentColor;
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    filter: drop-shadow(0 0 5px rgba(232, 200, 124, 0.8));
   }
   .orbit-a { width: 356px; height: 356px; animation: spin 54s linear infinite; }
   .orbit-a::after { top: 19px; right: 58px; }
@@ -246,13 +248,15 @@
   .constellation line { stroke: rgba(232, 200, 124, 0.22); stroke-width: .8; }
   .constellation circle { fill: var(--gold-light); filter: drop-shadow(0 0 4px rgba(232,200,124,.8)); }
   .hero-star {
-    position: absolute; color: var(--gold-light); text-shadow: 0 0 14px rgba(232, 200, 124, 0.8);
+    position: absolute; display: block; color: var(--gold-light); background: currentColor;
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    filter: drop-shadow(0 0 6px rgba(232, 200, 124, 0.8));
     animation: twinkle 4s ease-in-out infinite;
   }
-  .star-1 { top: 14%; left: 20%; font-size: 15px; }
-  .star-2 { top: 28%; right: 9%; font-size: 10px; animation-delay: -1.4s; color: var(--lavender); }
-  .star-3 { bottom: 15%; left: 12%; font-size: 12px; animation-delay: -2.5s; }
-  .star-4 { bottom: 24%; right: 17%; font-size: 8px; animation-delay: -0.7s; }
+  .star-1 { top: 14%; left: 20%; width: 15px; height: 15px; }
+  .star-2 { top: 28%; right: 9%; width: 10px; height: 10px; animation-delay: -1.4s; color: var(--lavender); }
+  .star-3 { bottom: 15%; left: 12%; width: 12px; height: 12px; animation-delay: -2.5s; }
+  .star-4 { bottom: 24%; right: 17%; width: 5px; height: 5px; border-radius: 50%; clip-path: none; animation-delay: -0.7s; }
   .floating-tag {
     position: absolute; z-index: 2; padding: 10px 14px; border-radius: 13px;
     border: 1px solid rgba(232, 200, 124, 0.18);
@@ -411,8 +415,10 @@
     box-shadow: 0 20px 52px rgba(0,0,0,.23);
   }
   .quote-card::after {
-    content: "✦"; position: absolute; right: 13px; bottom: 8px;
-    color: rgba(232, 200, 124, 0.22); font-size: 50px;
+    content: ""; position: absolute; right: 15px; bottom: 11px;
+    width: 40px; height: 40px; background: rgba(232, 200, 124, 0.22);
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    pointer-events: none;
   }
   .quote-card p { position: relative; z-index: 1; font-family: var(--serif); font-size: 17px; line-height: 1.55; color: var(--lavender); font-style: italic; }
   .quote-card small { display: block; margin-top: 12px; color: var(--muted-2); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
@@ -462,8 +468,10 @@
       radial-gradient(1px 1px at 27% 82%, rgba(255,255,255,.3) 50%, transparent 51%);
   }
   .card::after {
-    content: "✦"; position: absolute; top: 8px; right: 11px;
-    color: rgba(232,200,124,.25); font-size: 12px;
+    content: ""; position: absolute; top: 10px; right: 13px;
+    width: 10px; height: 10px; background: rgba(232, 200, 124, 0.25);
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    pointer-events: none;
   }
   .card .art {
     position: relative; width: 100%; max-width: 218px; margin: 2px auto 0;
@@ -783,14 +791,18 @@
 }
 .practice-sigil .practice-star {
   position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
   color: color-mix(in srgb, var(--accent) 55%, white);
-  font-size: 9px;
-  text-shadow: 0 0 12px var(--accent);
+  background: currentColor;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px var(--accent));
   opacity: 0.8;
 }
 .practice-sigil .practice-star.s1 { top: 18%; left: 18%; }
-.practice-sigil .practice-star.s2 { bottom: 22%; right: 17%; font-size: 7px; }
-.practice-sigil .practice-star.s3 { top: 26%; right: 24%; font-size: 6px; }
+.practice-sigil .practice-star.s2 { bottom: 22%; right: 17%; width: 7px; height: 7px; }
+.practice-sigil .practice-star.s3 { top: 26%; right: 24%; width: 4px; height: 4px; border-radius: 50%; clip-path: none; }
 .practice-symbol {
   position: relative;
   z-index: 1;
@@ -1247,67 +1259,6 @@
 .practice-result-empty { color: var(--muted-2); font-size: 12px; }
 
 /* ── Анимация выдачи карт ────────────────────────────── */
-.shuffle-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 18px;
-  border-radius: inherit;
-  background: rgba(5, 3, 13, 0.78);
-  backdrop-filter: blur(10px) saturate(120%);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
-  animation: practice-fade 0.22s ease both;
-}
-.shuffle-layer[hidden] { display: none; }
-.shuffle-fan {
-  position: relative;
-  width: 220px;
-  height: 112px;
-  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.45));
-}
-.shuffle-card {
-  position: absolute;
-  left: 50%;
-  top: 14px;
-  width: 52px;
-  height: 82px;
-  margin-left: -26px;
-  border-radius: 8px;
-  border: 1px solid rgba(232, 200, 124, 0.34);
-  background:
-    radial-gradient(circle at 50% 34%, rgba(232, 200, 124, 0.2), transparent 20%),
-    repeating-linear-gradient(45deg, rgba(232, 200, 124, 0.06) 0 2px, transparent 2px 7px),
-    linear-gradient(160deg, #231746, #0c081c);
-  box-shadow: inset 0 0 0 3px rgba(8, 5, 20, 0.55), inset 0 0 0 4px rgba(232, 200, 124, 0.12);
-  transform-origin: 50% 110%;
-  animation: shuffle-card 1.05s ease-in-out infinite;
-}
-.shuffle-card::after {
-  content: "✦";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: rgba(232, 200, 124, 0.7);
-  font-size: 16px;
-  text-shadow: 0 0 12px rgba(232, 200, 124, 0.5);
-}
-.shuffle-card:nth-child(1) { animation-delay: -0.9s; }
-.shuffle-card:nth-child(2) { animation-delay: -0.72s; }
-.shuffle-card:nth-child(3) { animation-delay: -0.54s; }
-.shuffle-card:nth-child(4) { animation-delay: -0.36s; }
-.shuffle-card:nth-child(5) { animation-delay: -0.18s; }
-.shuffle-layer p {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  text-align: center;
-}
-.shuffle-layer p span { display: block; margin-top: 6px; color: var(--muted-2); font-size: 11px; letter-spacing: 0.02em; text-transform: none; }
 .cards.dealing .card {
   animation: deal-card 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 85ms);
@@ -1329,12 +1280,6 @@
   color: var(--muted-2);
   font-size: 10px;
   line-height: 1.5;
-}
-@keyframes shuffle-card {
-  0%, 100% { transform: rotate(-14deg) translate(-34px, 8px); }
-  25% { transform: rotate(10deg) translate(32px, -4px); }
-  50% { transform: rotate(-6deg) translate(-18px, 4px); }
-  75% { transform: rotate(16deg) translate(24px, 8px); }
 }
 @keyframes deal-card {
   from { opacity: 0; transform: translateY(26px) rotateY(68deg) scale(0.92); }
@@ -1369,7 +1314,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .practice-modal, .practice-dialog, .practice-result { animation: none; }
-  .shuffle-card { animation: none; transform: rotate(-4deg); }
   .cards.dealing .card { animation: none; }
 }</style>
 </head>
@@ -1476,10 +1420,10 @@
           <img class="hero-card hc-2" src="cards/the-star.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
           <img class="hero-card hc-3" src="cards/the-sun.webp" alt="" width="400" height="680" loading="lazy" decoding="async">
         </div>
-        <span class="hero-star star-1">✦</span>
-        <span class="hero-star star-2">✧</span>
-        <span class="hero-star star-3">✦</span>
-        <span class="hero-star star-4">·</span>
+        <span class="hero-star star-1" aria-hidden="true"></span>
+        <span class="hero-star star-2" aria-hidden="true"></span>
+        <span class="hero-star star-3" aria-hidden="true"></span>
+        <span class="hero-star star-4" aria-hidden="true"></span>
         <div class="floating-tag tag-a">78<span>карт в колоде</span></div>
         <div class="floating-tag tag-b">100%<span>приватно</span></div>
       </div>
@@ -1579,7 +1523,7 @@
 <script>
 (function () {
   "use strict";
-  const SPREADS = [{"id":"single","title":"Одна карта","description":"Короткий и ясный ответ на один конкретный вопрос.","category":"general","symbol":"✦","icon":"single","positions":["Ответ"]},{"id":"three","title":"Три карты","description":"Как ситуация развивалась, где вы сейчас и что ждёт впереди.","category":"general","symbol":"☾","icon":"three","positions":["Прошлое","Настоящее","Будущее"]},{"id":"celtic","title":"Кельтский крест","description":"Объёмный разбор: причины, препятствия, скрытые мотивы и итог.","category":"general","symbol":"✚","icon":"celtic","positions":["Суть ситуации","Вызов","Прошлое","Будущее","Сознание","Подсознание","Совет","Влияние извне","Надежды и страхи","Итог"]},{"id":"horseshoe","title":"Подкова","description":"Семь карт о препятствиях, поддержке и вероятном исходе.","category":"future","symbol":"⌒","icon":"horseshoe","positions":["Прошлое","Настоящее","Скрытые влияния","Препятствие","Окружение","Совет","Итог"]},{"id":"choice","title":"Перекрёсток","description":"Сравните два варианта и поймите, какой путь ближе вам.","category":"decision","symbol":"⚖","icon":"choice","positions":["Суть выбора","Путь А","Путь Б","Что поможет","Итог"]},{"id":"yesno","title":"Да или нет","description":"Быстрое решение: аргументы за, аргументы против и совет карт.","category":"decision","symbol":"◐","icon":"yesno","positions":["За","Против","Совет"]},{"id":"bridge","title":"Мост между вами","description":"О чувствах, дистанции и том, что поможет сблизиться.","category":"love","symbol":"♥","icon":"bridge","positions":["Вы","Партнёр","Что между вами","Что мешает","Что сблизит","Перспектива"]},{"id":"spark","title":"Искра","description":"О зарождающейся симпатии и о том, куда она может привести.","category":"love","symbol":"❥","icon":"spark","positions":["Ваши чувства","Чувства другого","Что притягивает","Что настораживает","Куда ведёт"]},{"id":"career","title":"Карьерный компас","description":"Сильные стороны, скрытые возможности и следующий шаг в работе.","category":"career","symbol":"◈","icon":"career","positions":["Текущая ситуация","Сильные стороны","Скрытая возможность","Препятствие","Следующий шаг","Результат"]},{"id":"money","title":"Денежный поток","description":"Откуда приходят деньги, куда уходят и где точка роста.","category":"money","symbol":"◍","icon":"money","positions":["Сейчас","Что привлекает доход","Куда утекает","Что изменить","Перспектива"]},{"id":"month","title":"Лунный месяц","description":"Прогноз на ближайший месяц: начало, середина, завершение и совет.","category":"future","symbol":"☽","icon":"month","positions":["Начало","Середина","Завершение","Совет"]},{"id":"open","title":"Открытая книга","description":"Что скрыто в ситуации и какой шаг прояснит её.","category":"general","symbol":"▣","icon":"open","positions":["Что скрыто","Что важно знать","Что делать","Итог"]}];
+  const SPREADS = [{"id":"single","title":"Одна карта","description":"Короткий и ясный ответ на один конкретный вопрос.","category":"general","icon":"single","positions":["Ответ"]},{"id":"three","title":"Три карты","description":"Как ситуация развивалась, где вы сейчас и что ждёт впереди.","category":"general","icon":"three","positions":["Прошлое","Настоящее","Будущее"]},{"id":"celtic","title":"Кельтский крест","description":"Объёмный разбор: причины, препятствия, скрытые мотивы и итог.","category":"general","icon":"celtic","positions":["Суть ситуации","Вызов","Прошлое","Будущее","Сознание","Подсознание","Совет","Влияние извне","Надежды и страхи","Итог"]},{"id":"horseshoe","title":"Подкова","description":"Семь карт о препятствиях, поддержке и вероятном исходе.","category":"future","icon":"horseshoe","positions":["Прошлое","Настоящее","Скрытые влияния","Препятствие","Окружение","Совет","Итог"]},{"id":"choice","title":"Перекрёсток","description":"Сравните два варианта и поймите, какой путь ближе вам.","category":"decision","icon":"choice","positions":["Суть выбора","Путь А","Путь Б","Что поможет","Итог"]},{"id":"yesno","title":"Да или нет","description":"Быстрое решение: аргументы за, аргументы против и совет карт.","category":"decision","icon":"yesno","positions":["За","Против","Совет"]},{"id":"bridge","title":"Мост между вами","description":"О чувствах, дистанции и том, что поможет сблизиться.","category":"love","icon":"bridge","positions":["Вы","Партнёр","Что между вами","Что мешает","Что сблизит","Перспектива"]},{"id":"spark","title":"Искра","description":"О зарождающейся симпатии и о том, куда она может привести.","category":"love","icon":"spark","positions":["Ваши чувства","Чувства другого","Что притягивает","Что настораживает","Куда ведёт"]},{"id":"career","title":"Карьерный компас","description":"Сильные стороны, скрытые возможности и следующий шаг в работе.","category":"career","icon":"career","positions":["Текущая ситуация","Сильные стороны","Скрытая возможность","Препятствие","Следующий шаг","Результат"]},{"id":"money","title":"Денежный поток","description":"Откуда приходят деньги, куда уходят и где точка роста.","category":"money","icon":"money","positions":["Сейчас","Что привлекает доход","Куда утекает","Что изменить","Перспектива"]},{"id":"month","title":"Лунный месяц","description":"Прогноз на ближайший месяц: начало, середина, завершение и совет.","category":"future","icon":"month","positions":["Начало","Середина","Завершение","Совет"]},{"id":"open","title":"Открытая книга","description":"Что скрыто в ситуации и какой шаг прояснит её.","category":"general","icon":"open","positions":["Что скрыто","Что важно знать","Что делать","Итог"]}];
   const CARDS = [{"id":1,"slug":"the-fool","name":"The Fool","name_ru":"Шут","arcana":"major","suit":null,"number":0,"symbol":"0","keywords_upright":["начало","спонтанность","свобода"],"keywords_reversed":["безрассудство","страх","наивность"],"meaning_upright":"Чистый лист и прыжок в неизвестность. Вселенная поддерживает смелые начинания, если вы готовы рискнуть.","meaning_reversed":"Страх сделать первый шаг или чрезмерная импульсивность. Сначала стоит оценить риски."},{"id":2,"slug":"the-magician","name":"The Magician","name_ru":"Маг","arcana":"major","suit":null,"number":1,"symbol":"I","keywords_upright":["воля","мастерство","проявление"],"keywords_reversed":["манипуляция","сомнение","блок"],"meaning_upright":"У вас есть всё необходимое, чтобы воплотить замысел. Время действовать осознанно и использовать свои навыки.","meaning_reversed":"Манипуляции, сомнение в себе или распыление сил. Проверьте, не обманываете ли вы сами себя."},{"id":23,"slug":"ace-of-wands","name":"Ace of Wands","name_ru":"Туз Жезлов","arcana":"minor","suit":"wands","number":1,"symbol":"🪄","keywords_upright":["искра","потенциал","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Туз — это искра потенциала и начало нового. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутый Туз — потенциал заблокирован или ещё не нашёл выхода. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":37,"slug":"ace-of-cups","name":"Ace of Cups","name_ru":"Туз Кубков","arcana":"minor","suit":"cups","number":1,"symbol":"🏆","keywords_upright":["искра","потенциал","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Туз — это искра потенциала и начало нового. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутый Туз — потенциал заблокирован или ещё не нашёл выхода. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":51,"slug":"ace-of-swords","name":"Ace of Swords","name_ru":"Туз Мечей","arcana":"minor","suit":"swords","number":1,"symbol":"⚔️","keywords_upright":["искра","потенциал","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Туз — это искра потенциала и начало нового. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутый Туз — потенциал заблокирован или ещё не нашёл выхода. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":65,"slug":"ace-of-pentacles","name":"Ace of Pentacles","name_ru":"Туз Пентаклей","arcana":"minor","suit":"pentacles","number":1,"symbol":"🪙","keywords_upright":["искра","потенциал","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Туз — это искра потенциала и начало нового. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутый Туз — потенциал заблокирован или ещё не нашёл выхода. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":3,"slug":"the-high-priestess","name":"The High Priestess","name_ru":"Верховная Жрица","arcana":"major","suit":null,"number":2,"symbol":"II","keywords_upright":["интуиция","тайна","внутренний голос"],"keywords_reversed":["игнорирование интуиции","секреты"],"meaning_upright":"Ответ приходит изнутри. Доверьтесь интуиции и обратите внимание на знаки и сны.","meaning_reversed":"Вы заглушаете внутренний голос и игнорируете важные сигналы. Нужна тишина и честность с собой."},{"id":24,"slug":"two-of-wands","name":"Two of Wands","name_ru":"Двойка Жезлов","arcana":"minor","suit":"wands","number":2,"symbol":"🪄","keywords_upright":["выбор","партнёрство","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Двойка говорит о выборе, партнёрстве и поиске баланса. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Двойка — дисбаланс, нерешительность или неравный союз. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":38,"slug":"two-of-cups","name":"Two of Cups","name_ru":"Двойка Кубков","arcana":"minor","suit":"cups","number":2,"symbol":"🏆","keywords_upright":["выбор","партнёрство","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Двойка говорит о выборе, партнёрстве и поиске баланса. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Двойка — дисбаланс, нерешительность или неравный союз. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":52,"slug":"two-of-swords","name":"Two of Swords","name_ru":"Двойка Мечей","arcana":"minor","suit":"swords","number":2,"symbol":"⚔️","keywords_upright":["выбор","партнёрство","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Двойка говорит о выборе, партнёрстве и поиске баланса. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Двойка — дисбаланс, нерешительность или неравный союз. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":66,"slug":"two-of-pentacles","name":"Two of Pentacles","name_ru":"Двойка Пентаклей","arcana":"minor","suit":"pentacles","number":2,"symbol":"🪙","keywords_upright":["выбор","партнёрство","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Двойка говорит о выборе, партнёрстве и поиске баланса. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Двойка — дисбаланс, нерешительность или неравный союз. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":4,"slug":"the-empress","name":"The Empress","name_ru":"Императрица","arcana":"major","suit":null,"number":3,"symbol":"III","keywords_upright":["изобилие","забота","рост"],"keywords_reversed":["застой","истощение","зависимость"],"meaning_upright":"Период роста, заботы и изобилия. То, что вы взращиваете, начинает приносить плоды.","meaning_reversed":"Застой или истощение из-за заботы о других в ущерб себе. Верните внимание собственным потребностям."},{"id":25,"slug":"three-of-wands","name":"Three of Wands","name_ru":"Тройка Жезлов","arcana":"minor","suit":"wands","number":3,"symbol":"🪄","keywords_upright":["рост","сотрудничество","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Тройка приносит рост, сотрудничество и первые результаты. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Тройка — задержка, разлад в команде или нехватка поддержки. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":39,"slug":"three-of-cups","name":"Three of Cups","name_ru":"Тройка Кубков","arcana":"minor","suit":"cups","number":3,"symbol":"🏆","keywords_upright":["рост","сотрудничество","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Тройка приносит рост, сотрудничество и первые результаты. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Тройка — задержка, разлад в команде или нехватка поддержки. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":53,"slug":"three-of-swords","name":"Three of Swords","name_ru":"Тройка Мечей","arcana":"minor","suit":"swords","number":3,"symbol":"⚔️","keywords_upright":["рост","сотрудничество","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Тройка приносит рост, сотрудничество и первые результаты. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Тройка — задержка, разлад в команде или нехватка поддержки. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":67,"slug":"three-of-pentacles","name":"Three of Pentacles","name_ru":"Тройка Пентаклей","arcana":"minor","suit":"pentacles","number":3,"symbol":"🪙","keywords_upright":["рост","сотрудничество","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Тройка приносит рост, сотрудничество и первые результаты. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Тройка — задержка, разлад в команде или нехватка поддержки. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":5,"slug":"the-emperor","name":"The Emperor","name_ru":"Император","arcana":"major","suit":null,"number":4,"symbol":"IV","keywords_upright":["стабильность","структура","власть"],"keywords_reversed":["контроль","жёсткость","упрямство"],"meaning_upright":"Стабильность и порядок. Сейчас помогают дисциплина, границы и ясная структура.","meaning_reversed":"Жёсткость и контроль вредят. Иногда стоит ослабить хватку и прислушаться к другим."},{"id":26,"slug":"four-of-wands","name":"Four of Wands","name_ru":"Четвёрка Жезлов","arcana":"minor","suit":"wands","number":4,"symbol":"🪄","keywords_upright":["стабильность","пауза","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Четвёрка говорит о стабильности, отдыхе и сохранении достигнутого. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Четвёрка — застой, скука или сопротивление паузе. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":40,"slug":"four-of-cups","name":"Four of Cups","name_ru":"Четвёрка Кубков","arcana":"minor","suit":"cups","number":4,"symbol":"🏆","keywords_upright":["стабильность","пауза","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Четвёрка говорит о стабильности, отдыхе и сохранении достигнутого. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Четвёрка — застой, скука или сопротивление паузе. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":54,"slug":"four-of-swords","name":"Four of Swords","name_ru":"Четвёрка Мечей","arcana":"minor","suit":"swords","number":4,"symbol":"⚔️","keywords_upright":["стабильность","пауза","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Четвёрка говорит о стабильности, отдыхе и сохранении достигнутого. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Четвёрка — застой, скука или сопротивление паузе. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":68,"slug":"four-of-pentacles","name":"Four of Pentacles","name_ru":"Четвёрка Пентаклей","arcana":"minor","suit":"pentacles","number":4,"symbol":"🪙","keywords_upright":["стабильность","пауза","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Четвёрка говорит о стабильности, отдыхе и сохранении достигнутого. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Четвёрка — застой, скука или сопротивление паузе. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":6,"slug":"the-hierophant","name":"The Hierophant","name_ru":"Иерофант","arcana":"major","suit":null,"number":5,"symbol":"V","keywords_upright":["традиции","наставничество","правила"],"keywords_reversed":["догмы","бунт","формализм"],"meaning_upright":"Традиции и наставничество. Опора на проверенные знания и мудрость старших принесёт пользу.","meaning_reversed":"Догмы мешают развитию. Возможно, пришло время пересмотреть правила и найти свой путь."},{"id":27,"slug":"five-of-wands","name":"Five of Wands","name_ru":"Пятёрка Жезлов","arcana":"minor","suit":"wands","number":5,"symbol":"🪄","keywords_upright":["конфликт","перемены","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Пятёрка приносит конфликт, потери и необходимость перемен. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Пятёрка — выход из кризиса, примирение или урок, который пора отпустить. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":41,"slug":"five-of-cups","name":"Five of Cups","name_ru":"Пятёрка Кубков","arcana":"minor","suit":"cups","number":5,"symbol":"🏆","keywords_upright":["конфликт","перемены","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Пятёрка приносит конфликт, потери и необходимость перемен. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Пятёрка — выход из кризиса, примирение или урок, который пора отпустить. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":55,"slug":"five-of-swords","name":"Five of Swords","name_ru":"Пятёрка Мечей","arcana":"minor","suit":"swords","number":5,"symbol":"⚔️","keywords_upright":["конфликт","перемены","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Пятёрка приносит конфликт, потери и необходимость перемен. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Пятёрка — выход из кризиса, примирение или урок, который пора отпустить. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":69,"slug":"five-of-pentacles","name":"Five of Pentacles","name_ru":"Пятёрка Пентаклей","arcana":"minor","suit":"pentacles","number":5,"symbol":"🪙","keywords_upright":["конфликт","перемены","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Пятёрка приносит конфликт, потери и необходимость перемен. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Пятёрка — выход из кризиса, примирение или урок, который пора отпустить. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":7,"slug":"the-lovers","name":"The Lovers","name_ru":"Влюблённые","arcana":"major","suit":null,"number":6,"symbol":"VI","keywords_upright":["выбор","союз","ценности"],"keywords_reversed":["дисбаланс","сомнения","разлад"],"meaning_upright":"Важный выбор сердцем. Речь о ценностях, союзе и честности с собой.","meaning_reversed":"Дисбаланс в отношениях или сомнения. Не принимайте решение под давлением."},{"id":28,"slug":"six-of-wands","name":"Six of Wands","name_ru":"Шестёрка Жезлов","arcana":"minor","suit":"wands","number":6,"symbol":"🪄","keywords_upright":["гармония","движение","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Шестёрка приносит гармонию, помощь и движение вперёд. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Шестёрка — задержка в пути, долги или нежелание принять помощь. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":42,"slug":"six-of-cups","name":"Six of Cups","name_ru":"Шестёрка Кубков","arcana":"minor","suit":"cups","number":6,"symbol":"🏆","keywords_upright":["гармония","движение","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Шестёрка приносит гармонию, помощь и движение вперёд. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Шестёрка — задержка в пути, долги или нежелание принять помощь. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":56,"slug":"six-of-swords","name":"Six of Swords","name_ru":"Шестёрка Мечей","arcana":"minor","suit":"swords","number":6,"symbol":"⚔️","keywords_upright":["гармония","движение","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Шестёрка приносит гармонию, помощь и движение вперёд. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Шестёрка — задержка в пути, долги или нежелание принять помощь. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":70,"slug":"six-of-pentacles","name":"Six of Pentacles","name_ru":"Шестёрка Пентаклей","arcana":"minor","suit":"pentacles","number":6,"symbol":"🪙","keywords_upright":["гармония","движение","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Шестёрка приносит гармонию, помощь и движение вперёд. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Шестёрка — задержка в пути, долги или нежелание принять помощь. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":8,"slug":"the-chariot","name":"The Chariot","name_ru":"Колесница","arcana":"major","suit":null,"number":7,"symbol":"VII","keywords_upright":["победа","воля","движение"],"keywords_reversed":["потеря контроля","препятствия"],"meaning_upright":"Победа через волю и концентрацию. Двигайтесь к цели, не сворачивая.","meaning_reversed":"Потеря управления и внутренние конфликты. Сначала восстановите ясность и направление."},{"id":29,"slug":"seven-of-wands","name":"Seven of Wands","name_ru":"Семёрка Жезлов","arcana":"minor","suit":"wands","number":7,"symbol":"🪄","keywords_upright":["испытание","выбор","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Семёрка говорит об испытании, стратегии и необходимости выбрать. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Семёрка — самообман, слабая стратегия или страх сделать выбор. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":43,"slug":"seven-of-cups","name":"Seven of Cups","name_ru":"Семёрка Кубков","arcana":"minor","suit":"cups","number":7,"symbol":"🏆","keywords_upright":["испытание","выбор","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Семёрка говорит об испытании, стратегии и необходимости выбрать. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Семёрка — самообман, слабая стратегия или страх сделать выбор. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":57,"slug":"seven-of-swords","name":"Seven of Swords","name_ru":"Семёрка Мечей","arcana":"minor","suit":"swords","number":7,"symbol":"⚔️","keywords_upright":["испытание","выбор","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Семёрка говорит об испытании, стратегии и необходимости выбрать. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Семёрка — самообман, слабая стратегия или страх сделать выбор. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":71,"slug":"seven-of-pentacles","name":"Seven of Pentacles","name_ru":"Семёрка Пентаклей","arcana":"minor","suit":"pentacles","number":7,"symbol":"🪙","keywords_upright":["испытание","выбор","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Семёрка говорит об испытании, стратегии и необходимости выбрать. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Семёрка — самообман, слабая стратегия или страх сделать выбор. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":9,"slug":"strength","name":"Strength","name_ru":"Сила","arcana":"major","suit":null,"number":8,"symbol":"VIII","keywords_upright":["мужество","терпение","мягкая сила"],"keywords_reversed":["сомнение","слабость","эмоции"],"meaning_upright":"Мягкая сила и терпение. Настоящая храбрость — действовать спокойно и с любовью.","meaning_reversed":"Сомнения в себе и вспышки эмоций. Ваша сила сейчас в честности и восстановлении ресурса."},{"id":30,"slug":"eight-of-wands","name":"Eight of Wands","name_ru":"Восьмёрка Жезлов","arcana":"minor","suit":"wands","number":8,"symbol":"🪄","keywords_upright":["скорость","мастерство","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Восьмёрка ускоряет события и показывает рост мастерства. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Восьмёрка — спешка, повторяющиеся ошибки или потеря темпа. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":44,"slug":"eight-of-cups","name":"Eight of Cups","name_ru":"Восьмёрка Кубков","arcana":"minor","suit":"cups","number":8,"symbol":"🏆","keywords_upright":["скорость","мастерство","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Восьмёрка ускоряет события и показывает рост мастерства. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Восьмёрка — спешка, повторяющиеся ошибки или потеря темпа. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":58,"slug":"eight-of-swords","name":"Eight of Swords","name_ru":"Восьмёрка Мечей","arcana":"minor","suit":"swords","number":8,"symbol":"⚔️","keywords_upright":["скорость","мастерство","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Восьмёрка ускоряет события и показывает рост мастерства. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Восьмёрка — спешка, повторяющиеся ошибки или потеря темпа. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":72,"slug":"eight-of-pentacles","name":"Eight of Pentacles","name_ru":"Восьмёрка Пентаклей","arcana":"minor","suit":"pentacles","number":8,"symbol":"🪙","keywords_upright":["скорость","мастерство","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Восьмёрка ускоряет события и показывает рост мастерства. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Восьмёрка — спешка, повторяющиеся ошибки или потеря темпа. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":10,"slug":"the-hermit","name":"The Hermit","name_ru":"Отшельник","arcana":"major","suit":null,"number":9,"symbol":"IX","keywords_upright":["уединение","поиск истины","мудрость"],"keywords_reversed":["изоляция","одиночество","бегство"],"meaning_upright":"Время уединения и поиска истины. Ответы найдутся вдали от суеты.","meaning_reversed":"Изоляция и одиночество. Уединение полезно, но не должно становиться бегством."},{"id":31,"slug":"nine-of-wands","name":"Nine of Wands","name_ru":"Девятка Жезлов","arcana":"minor","suit":"wands","number":9,"symbol":"🪄","keywords_upright":["завершение цикла","изобилие","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Девятка говорит о почти завершённом цикле и заслуженном изобилии. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Девятка — тревога, недовольство результатом или страх финала. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":45,"slug":"nine-of-cups","name":"Nine of Cups","name_ru":"Девятка Кубков","arcana":"minor","suit":"cups","number":9,"symbol":"🏆","keywords_upright":["завершение цикла","изобилие","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Девятка говорит о почти завершённом цикле и заслуженном изобилии. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Девятка — тревога, недовольство результатом или страх финала. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":59,"slug":"nine-of-swords","name":"Nine of Swords","name_ru":"Девятка Мечей","arcana":"minor","suit":"swords","number":9,"symbol":"⚔️","keywords_upright":["завершение цикла","изобилие","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Девятка говорит о почти завершённом цикле и заслуженном изобилии. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Девятка — тревога, недовольство результатом или страх финала. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":73,"slug":"nine-of-pentacles","name":"Nine of Pentacles","name_ru":"Девятка Пентаклей","arcana":"minor","suit":"pentacles","number":9,"symbol":"🪙","keywords_upright":["завершение цикла","изобилие","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Девятка говорит о почти завершённом цикле и заслуженном изобилии. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Девятка — тревога, недовольство результатом или страх финала. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":11,"slug":"wheel-of-fortune","name":"Wheel of Fortune","name_ru":"Колесо Фортуны","arcana":"major","suit":null,"number":10,"symbol":"X","keywords_upright":["циклы","судьба","перемены"],"keywords_reversed":["сопротивление","задержка","застой"],"meaning_upright":"Судьбоносный поворот и смена цикла. Примите перемены — колесо уже вращается.","meaning_reversed":"Сопротивление неизбежному тормозит движение. Отпустите то, что уже уходит."},{"id":32,"slug":"ten-of-wands","name":"Ten of Wands","name_ru":"Десятка Жезлов","arcana":"minor","suit":"wands","number":10,"symbol":"🪄","keywords_upright":["итог","полнота","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Десятка подводит итог и показывает полноту цикла. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Десятка — перегрузка, незавершённость или тяжёлое наследие. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":46,"slug":"ten-of-cups","name":"Ten of Cups","name_ru":"Десятка Кубков","arcana":"minor","suit":"cups","number":10,"symbol":"🏆","keywords_upright":["итог","полнота","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Десятка подводит итог и показывает полноту цикла. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Десятка — перегрузка, незавершённость или тяжёлое наследие. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":60,"slug":"ten-of-swords","name":"Ten of Swords","name_ru":"Десятка Мечей","arcana":"minor","suit":"swords","number":10,"symbol":"⚔️","keywords_upright":["итог","полнота","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Десятка подводит итог и показывает полноту цикла. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Десятка — перегрузка, незавершённость или тяжёлое наследие. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":74,"slug":"ten-of-pentacles","name":"Ten of Pentacles","name_ru":"Десятка Пентаклей","arcana":"minor","suit":"pentacles","number":10,"symbol":"🪙","keywords_upright":["итог","полнота","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Десятка подводит итог и показывает полноту цикла. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Десятка — перегрузка, незавершённость или тяжёлое наследие. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":12,"slug":"justice","name":"Justice","name_ru":"Справедливость","arcana":"major","suit":null,"number":11,"symbol":"XI","keywords_upright":["истина","баланс","последствия"],"keywords_reversed":["несправедливость","обман","перекос"],"meaning_upright":"Истина и справедливость. Всё тайное становится явным, решения имеют последствия.","meaning_reversed":"Обман или несправедливость. Проверьте факты и не позволяйте собой манипулировать."},{"id":33,"slug":"page-of-wands","name":"Page of Wands","name_ru":"Паж Жезлов","arcana":"minor","suit":"wands","number":11,"symbol":"🪄","keywords_upright":["весть","любопытство","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Паж приносит весть, любопытство и свежий взгляд. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутый Паж — сплетни, незрелость или отвлекающие новости. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":47,"slug":"page-of-cups","name":"Page of Cups","name_ru":"Паж Кубков","arcana":"minor","suit":"cups","number":11,"symbol":"🏆","keywords_upright":["весть","любопытство","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Паж приносит весть, любопытство и свежий взгляд. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутый Паж — сплетни, незрелость или отвлекающие новости. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":61,"slug":"page-of-swords","name":"Page of Swords","name_ru":"Паж Мечей","arcana":"minor","suit":"swords","number":11,"symbol":"⚔️","keywords_upright":["весть","любопытство","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Паж приносит весть, любопытство и свежий взгляд. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутый Паж — сплетни, незрелость или отвлекающие новости. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":75,"slug":"page-of-pentacles","name":"Page of Pentacles","name_ru":"Паж Пентаклей","arcana":"minor","suit":"pentacles","number":11,"symbol":"🪙","keywords_upright":["весть","любопытство","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Паж приносит весть, любопытство и свежий взгляд. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутый Паж — сплетни, незрелость или отвлекающие новости. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":13,"slug":"the-hanged-man","name":"The Hanged Man","name_ru":"Повешенный","arcana":"major","suit":null,"number":12,"symbol":"XII","keywords_upright":["пауза","отпускание","новый взгляд"],"keywords_reversed":["застревание","жертва","страх"],"meaning_upright":"Пауза и смена взгляда. Отпустите контроль и посмотрите на ситуацию иначе.","meaning_reversed":"Вы застряли в роли жертвы или откладываете решение. Пора выйти из подвешенного состояния."},{"id":34,"slug":"knight-of-wands","name":"Knight of Wands","name_ru":"Рыцарь Жезлов","arcana":"minor","suit":"wands","number":12,"symbol":"🪄","keywords_upright":["действие","стремление","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Рыцарь зовёт к действию, движению и смелому стремлению к цели. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутый Рыцарь — безрассудство, спешка или отсутствие направления. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":48,"slug":"knight-of-cups","name":"Knight of Cups","name_ru":"Рыцарь Кубков","arcana":"minor","suit":"cups","number":12,"symbol":"🏆","keywords_upright":["действие","стремление","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Рыцарь зовёт к действию, движению и смелому стремлению к цели. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутый Рыцарь — безрассудство, спешка или отсутствие направления. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":62,"slug":"knight-of-swords","name":"Knight of Swords","name_ru":"Рыцарь Мечей","arcana":"minor","suit":"swords","number":12,"symbol":"⚔️","keywords_upright":["действие","стремление","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Рыцарь зовёт к действию, движению и смелому стремлению к цели. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутый Рыцарь — безрассудство, спешка или отсутствие направления. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":76,"slug":"knight-of-pentacles","name":"Knight of Pentacles","name_ru":"Рыцарь Пентаклей","arcana":"minor","suit":"pentacles","number":12,"symbol":"🪙","keywords_upright":["действие","стремление","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Рыцарь зовёт к действию, движению и смелому стремлению к цели. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутый Рыцарь — безрассудство, спешка или отсутствие направления. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":14,"slug":"death","name":"Death","name_ru":"Смерть","arcana":"major","suit":null,"number":13,"symbol":"XIII","keywords_upright":["завершение","трансформация","обновление"],"keywords_reversed":["страх перемен","застой","цепляние"],"meaning_upright":"Завершение одного этапа и трансформация. Освободите место для нового.","meaning_reversed":"Страх перемен и цепляние за прошлое. То, что должно уйти, всё равно уйдёт."},{"id":35,"slug":"queen-of-wands","name":"Queen of Wands","name_ru":"Королева Жезлов","arcana":"minor","suit":"wands","number":13,"symbol":"🪄","keywords_upright":["зрелость","забота","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Королева показывает зрелость, заботу и уверенное владение темой. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутая Королева — ревность, выгорание или чрезмерная опека. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":49,"slug":"queen-of-cups","name":"Queen of Cups","name_ru":"Королева Кубков","arcana":"minor","suit":"cups","number":13,"symbol":"🏆","keywords_upright":["зрелость","забота","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Королева показывает зрелость, заботу и уверенное владение темой. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутая Королева — ревность, выгорание или чрезмерная опека. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":63,"slug":"queen-of-swords","name":"Queen of Swords","name_ru":"Королева Мечей","arcana":"minor","suit":"swords","number":13,"symbol":"⚔️","keywords_upright":["зрелость","забота","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Королева показывает зрелость, заботу и уверенное владение темой. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутая Королева — ревность, выгорание или чрезмерная опека. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":77,"slug":"queen-of-pentacles","name":"Queen of Pentacles","name_ru":"Королева Пентаклей","arcana":"minor","suit":"pentacles","number":13,"symbol":"🪙","keywords_upright":["зрелость","забота","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Королева показывает зрелость, заботу и уверенное владение темой. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутая Королева — ревность, выгорание или чрезмерная опека. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":15,"slug":"temperance","name":"Temperance","name_ru":"Умеренность","arcana":"major","suit":null,"number":14,"symbol":"XIV","keywords_upright":["гармония","баланс","исцеление"],"keywords_reversed":["дисбаланс","крайности","нетерпение"],"meaning_upright":"Гармония и исцеление. Найдите баланс между крайностями и действуйте размеренно.","meaning_reversed":"Перекосы и нетерпение. Верните равновесие, прежде чем двигаться дальше."},{"id":36,"slug":"king-of-wands","name":"King of Wands","name_ru":"Король Жезлов","arcana":"minor","suit":"wands","number":14,"symbol":"🪄","keywords_upright":["власть","опыт","энергия","действие"],"keywords_reversed":["блок","задержка","энергия","действие"],"meaning_upright":"Король говорит о власти, опыте и ответственном лидерстве. Стихия Огня добавляет энергии, смелости и желания действовать.","meaning_reversed":"Перевёрнутый Король — тирания, упрямство или злоупотребление влиянием. Тень Огня — импульсивность, выгорание и борьба за внимание."},{"id":50,"slug":"king-of-cups","name":"King of Cups","name_ru":"Король Кубков","arcana":"minor","suit":"cups","number":14,"symbol":"🏆","keywords_upright":["власть","опыт","чувства","отношения"],"keywords_reversed":["блок","задержка","чувства","отношения"],"meaning_upright":"Король говорит о власти, опыте и ответственном лидерстве. Стихия Воды говорит о чувствах, отношениях и движении души.","meaning_reversed":"Перевёрнутый Король — тирания, упрямство или злоупотребление влиянием. Тень Воды — эмоциональная зависимость, обиды и иллюзии."},{"id":64,"slug":"king-of-swords","name":"King of Swords","name_ru":"Король Мечей","arcana":"minor","suit":"swords","number":14,"symbol":"⚔️","keywords_upright":["власть","опыт","мысли","истина"],"keywords_reversed":["блок","задержка","мысли","истина"],"meaning_upright":"Король говорит о власти, опыте и ответственном лидерстве. Стихия Воздуха проясняет мысли, слова и правду.","meaning_reversed":"Перевёрнутый Король — тирания, упрямство или злоупотребление влиянием. Тень Воздуха — тревожные мысли, конфликты и чрезмерная жёсткость."},{"id":78,"slug":"king-of-pentacles","name":"King of Pentacles","name_ru":"Король Пентаклей","arcana":"minor","suit":"pentacles","number":14,"symbol":"🪙","keywords_upright":["власть","опыт","деньги","стабильность"],"keywords_reversed":["блок","задержка","деньги","стабильность"],"meaning_upright":"Король говорит о власти, опыте и ответственном лидерстве. Стихия Земли отвечает за деньги, работу, тело и устойчивость.","meaning_reversed":"Перевёрнутый Король — тирания, упрямство или злоупотребление влиянием. Тень Земли — жадность, застой и страх потерять накопленное."},{"id":16,"slug":"the-devil","name":"The Devil","name_ru":"Дьявол","arcana":"major","suit":null,"number":15,"symbol":"XV","keywords_upright":["искушение","желание","тень"],"keywords_reversed":["освобождение","прозрение","разрыв"],"meaning_upright":"Искушение и теневые желания. Осознайте, что держит вас в зависимости.","meaning_reversed":"Освобождение от иллюзий и вредных привычек. У вас есть сила разорвать цепь."},{"id":17,"slug":"the-tower","name":"The Tower","name_ru":"Башня","arcana":"major","suit":null,"number":16,"symbol":"XVI","keywords_upright":["потрясение","разрушение","прорыв"],"keywords_reversed":["отложенный кризис","страх","напряжение"],"meaning_upright":"Внезапные перемены разрушают старое. После потрясения освобождается место для правды.","meaning_reversed":"Кризис откладывается, но напряжение растёт. Разберитесь с проблемой до того, как она взорвётся."},{"id":18,"slug":"the-star","name":"The Star","name_ru":"Звезда","arcana":"major","suit":null,"number":17,"symbol":"XVII","keywords_upright":["надежда","вдохновение","исцеление"],"keywords_reversed":["уныние","потеря веры","разочарование"],"meaning_upright":"Надежда и вдохновение. После трудного периода приходит исцеление и вера в будущее.","meaning_reversed":"Уныние и потеря веры. Свет вернётся, если позаботиться о себе и позволить себе мечтать."},{"id":19,"slug":"the-moon","name":"The Moon","name_ru":"Луна","arcana":"major","suit":null,"number":18,"symbol":"XVIII","keywords_upright":["иллюзии","страхи","подсознание"],"keywords_reversed":["прояснение","выход из тумана","правда"],"meaning_upright":"Иллюзии и страхи выходят на поверхность. Доверяйте чувствам, но проверяйте реальность.","meaning_reversed":"Туман рассеивается. Скрытое становится понятным, страхи теряют власть."},{"id":20,"slug":"the-sun","name":"The Sun","name_ru":"Солнце","arcana":"major","suit":null,"number":19,"symbol":"XIX","keywords_upright":["радость","успех","ясность"],"keywords_reversed":["временные тучи","ложный оптимизм"],"meaning_upright":"Радость, успех и ясность. Жизнь поддерживает вас, делитесь своим светом.","meaning_reversed":"Временные трудности омрачают радость. Не путайте паузу с поражением."},{"id":21,"slug":"judgement","name":"Judgement","name_ru":"Суд","arcana":"major","suit":null,"number":20,"symbol":"XX","keywords_upright":["пробуждение","призвание","итоги"],"keywords_reversed":["самокритика","откладывание","сомнение"],"meaning_upright":"Пробуждение и призвание. Время подвести итоги и ответить на зов души.","meaning_reversed":"Самокритика и откладывание важного решения. Простите себя и двигайтесь дальше."},{"id":22,"slug":"the-world","name":"The World","name_ru":"Мир","arcana":"major","suit":null,"number":21,"symbol":"XXI","keywords_upright":["завершение","целостность","успех"],"keywords_reversed":["незавершённость","страх финала"],"meaning_upright":"Завершение большого цикла и целостность. Вы достигли важной вершины.","meaning_reversed":"Что-то осталось незавершённым. Закройте гештальты, прежде чем начинать новое."}];
   const STORAGE_KEY = "mystic_tarot_readings";
   const MAX_HISTORY = 100;
@@ -2278,105 +2222,105 @@
   const PRACTICES = [
     {
       id: "matrix", category: "numerology", title: "Матрица судьбы", subtitle: "Характер, деньги и любовь по дате",
-      symbol: "◈", accent: "#e8c87c", description: "Ключевые аркана даты рождения: характер, ресурс, отношения и предназначение.",
+      accent: "#e8c87c", description: "Ключевые аркана даты рождения: характер, ресурс, отношения и предназначение.",
       chips: ["характер", "финансы", "отношения"], fields: [F.birth], action: "Открыть матрицу",
       modes: [{ id: "base", label: "База" }, { id: "year", label: "Личный год" }, { id: "finance", label: "Финансы" }, { id: "child", label: "Ребёнок" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "pythagoras", category: "numerology", title: "Квадрат Пифагора", subtitle: "Психоматрица по дате рождения",
-      symbol: "▦", accent: "#d8c07a", description: "Девять ячеек о характере, энергии, здоровье, логике и жизненной опоре.",
+      accent: "#d8c07a", description: "Девять ячеек о характере, энергии, здоровье, логике и жизненной опоре.",
       chips: ["психоматрица", "сильные стороны", "ресурс"], fields: [F.birth], action: "Построить квадрат",
       modes: [{ id: "base", label: "База" }, { id: "child", label: "Ребёнок" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "fate-graph", category: "numerology", title: "График судьбы", subtitle: "Линия жизни по годам",
-      symbol: "✦", accent: "#e4b96d", description: "Семь точек жизненного цикла: где накапливается сила, а где нужен отдых.",
+      accent: "#e4b96d", description: "Семь точек жизненного цикла: где накапливается сила, а где нужен отдых.",
       chips: ["циклы", "повороты", "прогноз"], fields: [F.birth], action: "Построить график",
       modes: [{ id: "base", label: "Личный" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "energy", category: "numerology", title: "Энергетический тип", subtitle: "Как вы обмениваетесь энергией",
-      symbol: "◉", accent: "#d7a85f", description: "Четыре способа быть в контакте с силой: источник, проводник, хранитель, преобразователь.",
+      accent: "#d7a85f", description: "Четыре способа быть в контакте с силой: источник, проводник, хранитель, преобразователь.",
       chips: ["энергия", "границы", "совместимость"], fields: [F.birth], action: "Определить тип",
       modes: [{ id: "base", label: "Тип" }, { id: "compatibility", label: "Совместимость" }]
     },
     {
       id: "destiny-number", category: "numerology", title: "Число судьбы", subtitle: "Главная тема жизненного пути",
-      symbol: "∞", accent: "#e8c87c", description: "Число даты и число имени: о чём ваша жизнь просит говорить громче.",
+      accent: "#e8c87c", description: "Число даты и число имени: о чём ваша жизнь просит говорить громче.",
       chips: ["путь", "имя", "предназначение"], fields: [F.birth], action: "Рассчитать число",
       modes: [{ id: "base", label: "Дата" }, { id: "name", label: "Дата и имя" }]
     },
 
     {
       id: "natal", category: "astrology", title: "Натальная карта", subtitle: "Небо минуты вашего рождения",
-      symbol: "☉", accent: "#cabfff", description: "Солнце, Луна и символический асцендент — три опоры вашей астрологической карты.",
+      accent: "#cabfff", description: "Солнце, Луна и символический асцендент — три опоры вашей астрологической карты.",
       chips: ["солнце", "луна", "асцендент"], fields: [F.birth, F.time, F.place], action: "Открыть карту",
       modes: [{ id: "base", label: "Карта" }, { id: "solar", label: "Соляр" }, { id: "synastry", label: "Синастрия" }]
     },
     {
       id: "transits", category: "astrology", title: "Транзиты", subtitle: "Энергия дня и символический прогноз",
-      symbol: "☌", accent: "#b9a7e6", description: "Солнце, Луна и лунный день: мягкий ориентир для решений и отдыха.",
+      accent: "#b9a7e6", description: "Солнце, Луна и лунный день: мягкий ориентир для решений и отдыха.",
       chips: ["день", "луна", "совет"], fields: [], action: "Поймать энергию дня",
       modes: [{ id: "base", label: "Сегодня" }]
     },
     {
       id: "bazi", category: "astrology", title: "Бацзы", subtitle: "Четыре столпа судьбы",
-      symbol: "易", accent: "#b9a7e6", description: "Год, месяц, день и час рождения в китайской традиции: стихии и опора.",
+      accent: "#b9a7e6", description: "Год, месяц, день и час рождения в китайской традиции: стихии и опора.",
       chips: ["стихии", "столпы", "баланс"], fields: [F.birth, F.time], action: "Собрать столпы",
       modes: [{ id: "base", label: "Четыре столпа" }]
     },
     {
       id: "iching", category: "astrology", title: "Книга перемен", subtitle: "Шесть бросков монет",
-      symbol: "☰", accent: "#cabfff", description: "Две триграммы складываются в образ: что происходит и куда стоит направить внимание.",
+      accent: "#cabfff", description: "Две триграммы складываются в образ: что происходит и куда стоит направить внимание.",
       chips: ["гексаграмма", "перемены", "совет"], fields: [], action: "Бросить монеты",
       modes: [{ id: "coins", label: "Бросок" }]
     },
     {
       id: "human-design", category: "astrology", title: "Дизайн человека", subtitle: "Тип и стратегия",
-      symbol: "▲", accent: "#b9a7e6", description: "Символический расчёт типа, стратегии, авторитета и активных центров.",
+      accent: "#b9a7e6", description: "Символический расчёт типа, стратегии, авторитета и активных центров.",
       chips: ["тип", "стратегия", "центры"], fields: [F.birth, F.time], action: "Открыть бодиграф",
       modes: [{ id: "base", label: "Бодиграф" }]
     },
     {
       id: "hologenetics", category: "astrology", title: "Хологенетика", subtitle: "11 сфер и ключи",
-      symbol: "✧", accent: "#cabfff", description: "Одиннадцать сфер опыта: где у вас врождённая сила, а где нужен новый выбор.",
+      accent: "#cabfff", description: "Одиннадцать сфер опыта: где у вас врождённая сила, а где нужен новый выбор.",
       chips: ["11 сфер", "ключи", "ресурс"], fields: [F.birth], action: "Открыть сферы",
       modes: [{ id: "base", label: "Сферы" }]
     },
     {
       id: "astrocart", category: "astrology", title: "Астрокарта", subtitle: "Города силы",
-      symbol: "⊕", accent: "#b9a7e6", description: "Символическая карта мест: где легче вдохновляться, работать и восстанавливаться.",
+      accent: "#b9a7e6", description: "Символическая карта мест: где легче вдохновляться, работать и восстанавливаться.",
       chips: ["города", "места силы", "путь"], fields: [F.birth], action: "Найти города",
       modes: [{ id: "base", label: "Карта" }]
     },
 
     {
       id: "three-archetypes", category: "archetypes", title: "Три архетипа", subtitle: "Три аркана по дате рождения",
-      symbol: "♆", accent: "#efa6bd", description: "Суть, сердце и путь: три образа, которые подсвечивают ваш характер.",
+      accent: "#efa6bd", description: "Суть, сердце и путь: три образа, которые подсвечивают ваш характер.",
       chips: ["арканы", "характер", "путь"], fields: [F.birth], action: "Открыть архетипы",
       modes: [{ id: "base", label: "Три архетипа" }]
     },
     {
       id: "dreams", category: "archetypes", title: "Сны", subtitle: "Толкование символов сна",
-      symbol: "☾", accent: "#efa6bd", description: "Введите сон — найдём повторяющиеся образы и мягкий совет из подсознания.",
+      accent: "#efa6bd", description: "Введите сон — найдём повторяющиеся образы и мягкий совет из подсознания.",
       chips: ["сонник", "образы", "подсознание"], fields: [F.dream], action: "Истолковать сон",
       modes: [{ id: "base", label: "Символы" }]
     },
     {
       id: "book-of-fate", category: "archetypes", title: "Книга судеб", subtitle: "Ответ на вопрос одной строкой",
-      symbol: "▤", accent: "#efa6bd", description: "Задайте вопрос — книга откроет страницу с короткой подсказкой.",
+      accent: "#efa6bd", description: "Задайте вопрос — книга откроет страницу с короткой подсказкой.",
       chips: ["вопрос", "страница", "ответ"], fields: [F.question], action: "Открыть книгу",
       modes: [{ id: "base", label: "Страница" }]
     },
     {
       id: "past-life", category: "archetypes", title: "Прошлая жизнь", subtitle: "История души и урок",
-      symbol: "◐", accent: "#e39ab5", description: "Символическая история о прошлом воплощении: роль, урок и задача.",
+      accent: "#e39ab5", description: "Символическая история о прошлом воплощении: роль, урок и задача.",
       chips: ["душа", "урок", "карма"], fields: [F.birth], action: "Вспомнить историю",
       modes: [{ id: "base", label: "История" }]
     },
     {
       id: "names", category: "archetypes", title: "Мир имён", subtitle: "Значение имени и число",
-      symbol: "✒", accent: "#efa6bd", description: "Число имени, его характер и совместимость с другим именем. Плюс подбор имени.",
+      accent: "#efa6bd", description: "Число имени, его характер и совместимость с другим именем. Плюс подбор имени.",
       chips: ["имя", "значение", "совместимость"], fields: [F.name], action: "Раскрыть имя",
       modes: [{ id: "meaning", label: "Значение" }, { id: "compatibility", label: "Совместимость" }, { id: "selection", label: "Подбор" }]
     }
@@ -3074,7 +3018,7 @@
   function renderPracticeCard(practice) {
     return '<button class="practice-card" type="button" data-practice="' + esc(practice.id) + '" style="--accent:' + practice.accent + '" aria-label="Открыть практику ' + esc(practice.title) + '">' +
       '<span class="practice-sigil" aria-hidden="true">' +
-        '<span class="practice-star s1">✦</span><span class="practice-star s2">✧</span><span class="practice-star s3">·</span>' +
+        '<span class="practice-star s1"></span><span class="practice-star s2"></span><span class="practice-star s3"></span>' +
         '<span class="practice-symbol">' + practiceIcon(practice.id) + '</span>' +
       '</span>' +
       '<span class="practice-body">' +

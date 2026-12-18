@@ -264,105 +264,105 @@
   const PRACTICES = [
     {
       id: "matrix", category: "numerology", title: "Матрица судьбы", subtitle: "Характер, деньги и любовь по дате",
-      symbol: "◈", accent: "#e8c87c", description: "Ключевые аркана даты рождения: характер, ресурс, отношения и предназначение.",
+      accent: "#e8c87c", description: "Ключевые аркана даты рождения: характер, ресурс, отношения и предназначение.",
       chips: ["характер", "финансы", "отношения"], fields: [F.birth], action: "Открыть матрицу",
       modes: [{ id: "base", label: "База" }, { id: "year", label: "Личный год" }, { id: "finance", label: "Финансы" }, { id: "child", label: "Ребёнок" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "pythagoras", category: "numerology", title: "Квадрат Пифагора", subtitle: "Психоматрица по дате рождения",
-      symbol: "▦", accent: "#d8c07a", description: "Девять ячеек о характере, энергии, здоровье, логике и жизненной опоре.",
+      accent: "#d8c07a", description: "Девять ячеек о характере, энергии, здоровье, логике и жизненной опоре.",
       chips: ["психоматрица", "сильные стороны", "ресурс"], fields: [F.birth], action: "Построить квадрат",
       modes: [{ id: "base", label: "База" }, { id: "child", label: "Ребёнок" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "fate-graph", category: "numerology", title: "График судьбы", subtitle: "Линия жизни по годам",
-      symbol: "✦", accent: "#e4b96d", description: "Семь точек жизненного цикла: где накапливается сила, а где нужен отдых.",
+      accent: "#e4b96d", description: "Семь точек жизненного цикла: где накапливается сила, а где нужен отдых.",
       chips: ["циклы", "повороты", "прогноз"], fields: [F.birth], action: "Построить график",
       modes: [{ id: "base", label: "Личный" }, { id: "couple", label: "Пара" }]
     },
     {
       id: "energy", category: "numerology", title: "Энергетический тип", subtitle: "Как вы обмениваетесь энергией",
-      symbol: "◉", accent: "#d7a85f", description: "Четыре способа быть в контакте с силой: источник, проводник, хранитель, преобразователь.",
+      accent: "#d7a85f", description: "Четыре способа быть в контакте с силой: источник, проводник, хранитель, преобразователь.",
       chips: ["энергия", "границы", "совместимость"], fields: [F.birth], action: "Определить тип",
       modes: [{ id: "base", label: "Тип" }, { id: "compatibility", label: "Совместимость" }]
     },
     {
       id: "destiny-number", category: "numerology", title: "Число судьбы", subtitle: "Главная тема жизненного пути",
-      symbol: "∞", accent: "#e8c87c", description: "Число даты и число имени: о чём ваша жизнь просит говорить громче.",
+      accent: "#e8c87c", description: "Число даты и число имени: о чём ваша жизнь просит говорить громче.",
       chips: ["путь", "имя", "предназначение"], fields: [F.birth], action: "Рассчитать число",
       modes: [{ id: "base", label: "Дата" }, { id: "name", label: "Дата и имя" }]
     },
 
     {
       id: "natal", category: "astrology", title: "Натальная карта", subtitle: "Небо минуты вашего рождения",
-      symbol: "☉", accent: "#cabfff", description: "Солнце, Луна и символический асцендент — три опоры вашей астрологической карты.",
+      accent: "#cabfff", description: "Солнце, Луна и символический асцендент — три опоры вашей астрологической карты.",
       chips: ["солнце", "луна", "асцендент"], fields: [F.birth, F.time, F.place], action: "Открыть карту",
       modes: [{ id: "base", label: "Карта" }, { id: "solar", label: "Соляр" }, { id: "synastry", label: "Синастрия" }]
     },
     {
       id: "transits", category: "astrology", title: "Транзиты", subtitle: "Энергия дня и символический прогноз",
-      symbol: "☌", accent: "#b9a7e6", description: "Солнце, Луна и лунный день: мягкий ориентир для решений и отдыха.",
+      accent: "#b9a7e6", description: "Солнце, Луна и лунный день: мягкий ориентир для решений и отдыха.",
       chips: ["день", "луна", "совет"], fields: [], action: "Поймать энергию дня",
       modes: [{ id: "base", label: "Сегодня" }]
     },
     {
       id: "bazi", category: "astrology", title: "Бацзы", subtitle: "Четыре столпа судьбы",
-      symbol: "易", accent: "#b9a7e6", description: "Год, месяц, день и час рождения в китайской традиции: стихии и опора.",
+      accent: "#b9a7e6", description: "Год, месяц, день и час рождения в китайской традиции: стихии и опора.",
       chips: ["стихии", "столпы", "баланс"], fields: [F.birth, F.time], action: "Собрать столпы",
       modes: [{ id: "base", label: "Четыре столпа" }]
     },
     {
       id: "iching", category: "astrology", title: "Книга перемен", subtitle: "Шесть бросков монет",
-      symbol: "☰", accent: "#cabfff", description: "Две триграммы складываются в образ: что происходит и куда стоит направить внимание.",
+      accent: "#cabfff", description: "Две триграммы складываются в образ: что происходит и куда стоит направить внимание.",
       chips: ["гексаграмма", "перемены", "совет"], fields: [], action: "Бросить монеты",
       modes: [{ id: "coins", label: "Бросок" }]
     },
     {
       id: "human-design", category: "astrology", title: "Дизайн человека", subtitle: "Тип и стратегия",
-      symbol: "▲", accent: "#b9a7e6", description: "Символический расчёт типа, стратегии, авторитета и активных центров.",
+      accent: "#b9a7e6", description: "Символический расчёт типа, стратегии, авторитета и активных центров.",
       chips: ["тип", "стратегия", "центры"], fields: [F.birth, F.time], action: "Открыть бодиграф",
       modes: [{ id: "base", label: "Бодиграф" }]
     },
     {
       id: "hologenetics", category: "astrology", title: "Хологенетика", subtitle: "11 сфер и ключи",
-      symbol: "✧", accent: "#cabfff", description: "Одиннадцать сфер опыта: где у вас врождённая сила, а где нужен новый выбор.",
+      accent: "#cabfff", description: "Одиннадцать сфер опыта: где у вас врождённая сила, а где нужен новый выбор.",
       chips: ["11 сфер", "ключи", "ресурс"], fields: [F.birth], action: "Открыть сферы",
       modes: [{ id: "base", label: "Сферы" }]
     },
     {
       id: "astrocart", category: "astrology", title: "Астрокарта", subtitle: "Города силы",
-      symbol: "⊕", accent: "#b9a7e6", description: "Символическая карта мест: где легче вдохновляться, работать и восстанавливаться.",
+      accent: "#b9a7e6", description: "Символическая карта мест: где легче вдохновляться, работать и восстанавливаться.",
       chips: ["города", "места силы", "путь"], fields: [F.birth], action: "Найти города",
       modes: [{ id: "base", label: "Карта" }]
     },
 
     {
       id: "three-archetypes", category: "archetypes", title: "Три архетипа", subtitle: "Три аркана по дате рождения",
-      symbol: "♆", accent: "#efa6bd", description: "Суть, сердце и путь: три образа, которые подсвечивают ваш характер.",
+      accent: "#efa6bd", description: "Суть, сердце и путь: три образа, которые подсвечивают ваш характер.",
       chips: ["арканы", "характер", "путь"], fields: [F.birth], action: "Открыть архетипы",
       modes: [{ id: "base", label: "Три архетипа" }]
     },
     {
       id: "dreams", category: "archetypes", title: "Сны", subtitle: "Толкование символов сна",
-      symbol: "☾", accent: "#efa6bd", description: "Введите сон — найдём повторяющиеся образы и мягкий совет из подсознания.",
+      accent: "#efa6bd", description: "Введите сон — найдём повторяющиеся образы и мягкий совет из подсознания.",
       chips: ["сонник", "образы", "подсознание"], fields: [F.dream], action: "Истолковать сон",
       modes: [{ id: "base", label: "Символы" }]
     },
     {
       id: "book-of-fate", category: "archetypes", title: "Книга судеб", subtitle: "Ответ на вопрос одной строкой",
-      symbol: "▤", accent: "#efa6bd", description: "Задайте вопрос — книга откроет страницу с короткой подсказкой.",
+      accent: "#efa6bd", description: "Задайте вопрос — книга откроет страницу с короткой подсказкой.",
       chips: ["вопрос", "страница", "ответ"], fields: [F.question], action: "Открыть книгу",
       modes: [{ id: "base", label: "Страница" }]
     },
     {
       id: "past-life", category: "archetypes", title: "Прошлая жизнь", subtitle: "История души и урок",
-      symbol: "◐", accent: "#e39ab5", description: "Символическая история о прошлом воплощении: роль, урок и задача.",
+      accent: "#e39ab5", description: "Символическая история о прошлом воплощении: роль, урок и задача.",
       chips: ["душа", "урок", "карма"], fields: [F.birth], action: "Вспомнить историю",
       modes: [{ id: "base", label: "История" }]
     },
     {
       id: "names", category: "archetypes", title: "Мир имён", subtitle: "Значение имени и число",
-      symbol: "✒", accent: "#efa6bd", description: "Число имени, его характер и совместимость с другим именем. Плюс подбор имени.",
+      accent: "#efa6bd", description: "Число имени, его характер и совместимость с другим именем. Плюс подбор имени.",
       chips: ["имя", "значение", "совместимость"], fields: [F.name], action: "Раскрыть имя",
       modes: [{ id: "meaning", label: "Значение" }, { id: "compatibility", label: "Совместимость" }, { id: "selection", label: "Подбор" }]
     }
@@ -1060,7 +1060,7 @@
   function renderPracticeCard(practice) {
     return '<button class="practice-card" type="button" data-practice="' + esc(practice.id) + '" style="--accent:' + practice.accent + '" aria-label="Открыть практику ' + esc(practice.title) + '">' +
       '<span class="practice-sigil" aria-hidden="true">' +
-        '<span class="practice-star s1">✦</span><span class="practice-star s2">✧</span><span class="practice-star s3">·</span>' +
+        '<span class="practice-star s1"></span><span class="practice-star s2"></span><span class="practice-star s3"></span>' +
         '<span class="practice-symbol">' + practiceIcon(practice.id) + '</span>' +
       '</span>' +
       '<span class="practice-body">' +
